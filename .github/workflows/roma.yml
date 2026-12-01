@@ -1,6 +1,9 @@
 name: 'RomaServer build'
 
 on:
+  push:
+    branches:
+      - 'claude/**'
   workflow_dispatch:
     inputs:
       platform:
@@ -130,7 +133,7 @@ jobs:
         retention-days: 14
 
   Ios-unsigned:
-    if: inputs.platform != 'android'
+    if: inputs.platform == 'ios' || inputs.platform == 'both'
     runs-on: macos-26
     timeout-minutes: 240
     continue-on-error: true
