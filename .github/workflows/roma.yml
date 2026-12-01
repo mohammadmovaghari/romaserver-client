@@ -1,0 +1,212 @@
+name: 'RomaServer build'
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'What to build'
+        type: choice
+        default: android
+        options:
+          - android
+          - ios
+          - both
+
+env:
+  QT_MIRROR: https://mirrors.ocf.berkeley.edu/qt/
+  PANEL_API_ENDPOINTS: ${{ vars.PANEL_API_ENDPOINTS }}
+
+jobs:
+  Android:
+    if: inputs.platform != 'ios'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    env:
+      QT_VERSION: 6.10.3
+      QT_MODULES: 'qtremoteobjects qt5compat qtimageformats qtshadertools'
+      ANDROID_PLATFORM: android-30
+      NDK_VERSION: 27.0.11718014
+      APP_ANDROID_MIN_SDK: 30
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+
+    steps:
+    - name: 'Get sources'
+      uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+
+    - name: 'Install desktop Qt'
+      uses: jurplel/install-qt-action@v4.3.1
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: 'linux'
+        target: 'desktop'
+        arch: 'linux_gcc_64'
+        modules: ${{ env.QT_MODULES }}
+        dir: ${{ runner.temp }}
+        py7zrversion: '==0.22.*'
+        extra: '--base ${{ env.QT_MIRROR }}'
+
+    - name: 'Install android_arm64_v8a Qt'
+      uses: jurplel/install-qt-action@v4.3.1
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: 'all_os'
+        target: 'android'
+        arch: 'android_arm64_v8a'
+        modules: ${{ env.QT_MODULES }}
+        dir: ${{ runner.temp }}
+        py7zrversion: '==0.22.*'
+        extra: '--base ${{ env.QT_MIRROR }}'
+
+    - name: 'Setup Java'
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: 'Setup Android SDK'
+      uses: android-actions/setup-android@v4
+      with:
+        packages: "platforms;${{ env.ANDROID_PLATFORM }} ndk;${{ env.NDK_VERSION }}"
+
+    - name: 'Setup python'
+      uses: actions/setup-python@v6
+      with:
+        python-version: 3.14
+
+    - name: 'Install conan'
+      run: pip install "conan==2.28.0"
+
+    - name: 'Setup ccache'
+      uses: hendrikmuhs/ccache-action@v1.2
+      with:
+        key: roma-android
+        max-size: 1G
+
+    - name: 'Prepare signing key'
+      env:
+        KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+        KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+      shell: bash
+      run: |
+        if [[ -n "$KEYSTORE_BASE64" ]]; then
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android.keystore"
+          alias="$KEYSTORE_ALIAS"
+          pass="$KEYSTORE_PASS"
+        else
+          alias=roma
+          pass=$(openssl rand -hex 16)
+          echo "::add-mask::$pass"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/android.keystore" -alias "$alias" -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass "$pass" -keypass "$pass" -dname "CN=RomaServer"
+        fi
+        echo "QT_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/android.keystore" >> "$GITHUB_ENV"
+        echo "QT_ANDROID_KEYSTORE_ALIAS=$alias" >> "$GITHUB_ENV"
+        echo "QT_ANDROID_KEYSTORE_STORE_PASS=$pass" >> "$GITHUB_ENV"
+
+    - name: 'Build project'
+      env:
+        QT_INSTALL_DIR: ${{ runner.temp }}
+      shell: bash
+      run: deploy/build.sh -t android --abi arm64-v8a --sign
+
+    - name: 'Collect APK'
+      shell: bash
+      run: |
+        mkdir -p deploy/artifacts
+        find deploy/build/client/android-build -name '*.apk' -not -path '*/intermediates/*' -exec cp -v {} deploy/artifacts/ \;
+        ls -l deploy/artifacts
+
+    - name: 'Upload APK'
+      uses: actions/upload-artifact@v4
+      with:
+        name: RomaServer-android
+        path: deploy/artifacts/*.apk
+        if-no-files-found: error
+        retention-days: 14
+
+  Ios-unsigned:
+    if: inputs.platform != 'android'
+    runs-on: macos-26
+    timeout-minutes: 240
+    continue-on-error: true
+
+    env:
+      QT_VERSION: 6.9.3
+      CONFIGURE_ONLY: 'true'
+
+    steps:
+    - name: 'Get sources'
+      uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+
+    - name: 'Setup xcode'
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: '26.4'
+
+    - name: 'Install desktop Qt'
+      uses: jurplel/install-qt-action@v3
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: 'mac'
+        target: 'desktop'
+        modules: 'qtremoteobjects qt5compat qtshadertools qtmultimedia'
+        arch: 'clang_64'
+        dir: ${{ runner.temp }}
+        set-env: 'true'
+        extra: '--base ${{ env.QT_MIRROR }}'
+
+    - name: 'Install iOS Qt'
+      uses: jurplel/install-qt-action@v3
+      with:
+        version: ${{ env.QT_VERSION }}
+        host: 'mac'
+        target: 'ios'
+        modules: 'qtremoteobjects qt5compat qtshadertools qtmultimedia'
+        dir: ${{ runner.temp }}
+        setup-python: 'true'
+        set-env: 'true'
+        extra: '--external 7z --base ${{ env.QT_MIRROR }}'
+
+    - name: 'Setup python'
+      uses: actions/setup-python@v6
+      with:
+        python-version: 3.14
+
+    - name: 'Install deps'
+      run: pip install "conan==2.28.0" jsonschema jinja2
+
+    - name: 'Configure project'
+      env:
+        QT_INSTALL_DIR: ${{ runner.temp }}
+      run: sh deploy/build.sh -t ios
+
+    - name: 'Build without signing'
+      working-directory: deploy
+      run: |
+        xcodebuild -project build/AmneziaVPN.xcodeproj -scheme AmneziaVPN -configuration Release -sdk iphoneos \
+          -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+          PROVISIONING_PROFILE_SPECIFIER="" build
+
+    - name: 'Package IPA'
+      working-directory: deploy
+      run: |
+        app=$(find build/derived/Build/Products -name '*.app' -maxdepth 3 | head -1)
+        mkdir -p artifacts/Payload
+        cp -R "$app" artifacts/Payload/
+        (cd artifacts && zip -qr RomaServer-unsigned.ipa Payload && rm -rf Payload)
+        ls -l artifacts
+
+    - name: 'Upload IPA'
+      uses: actions/upload-artifact@v4
+      with:
+        name: RomaServer-ios-unsigned
+        path: deploy/artifacts/*.ipa
+        if-no-files-found: error
+        retention-days: 14
