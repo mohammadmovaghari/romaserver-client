@@ -68,7 +68,7 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
                 text: qsTr("Application")
-                subtitle: qsTr("Language, auto connect, logs")
+                subtitle: qsTr("Auto connect, notifications, logs")
                 icon.source: "qrc:/images/controls/sliders.svg"
                 trailingIconSource: "qrc:/images/controls/chevron-right.svg"
                 onClicked: PageController.goToPage(PageEnum.PageSettingsApplication)

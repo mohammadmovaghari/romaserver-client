@@ -1,28 +1,28 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="disconnected">Not connected</string>
-    <string name="connected">Connected</string>
-    <string name="connecting">Connecting…</string>
-    <string name="disconnecting">Disconnecting…</string>
-    <string name="reconnecting">Reconnecting…</string>
-    <string name="connect">Connect</string>
-    <string name="disconnect">Disconnect</string>
-    <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="yes">Yes</string>
-    <string name="no">No</string>
+    <string name="disconnected">متصل نیستید</string>
+    <string name="connected">متصل</string>
+    <string name="connecting">در حال اتصال…</string>
+    <string name="disconnecting">در حال قطع اتصال…</string>
+    <string name="reconnecting">در حال اتصال دوباره…</string>
+    <string name="connect">اتصال</string>
+    <string name="disconnect">قطع اتصال</string>
+    <string name="ok">تأیید</string>
+    <string name="cancel">انصراف</string>
+    <string name="yes">بله</string>
+    <string name="no">خیر</string>
 
-    <string name="vpnGranted">VPN permission granted</string>
-    <string name="vpnSetupFailed">VPN setup error</string>
-    <string name="vpnSetupFailedMessage">To connect to RomaServer, please do the following:\n\n- Allow the app to set up a VPN connection\n- Disable Always-on VPN for any other VPN app in the VPN system settings</string>
-    <string name="openVpnSettings">Open VPN settings</string>
+    <string name="vpnGranted">مجوز VPN داده شد</string>
+    <string name="vpnSetupFailed">خطا در راه‌اندازی VPN</string>
+    <string name="vpnSetupFailedMessage">برای اتصال به RomaServer لطفاً این کارها را انجام دهید:\n\n- به برنامه اجازه دهید اتصال VPN بسازد\n- گزینهٔ «VPN همیشه روشن» را برای هر برنامهٔ VPN دیگر در تنظیمات VPN سیستم خاموش کنید</string>
+    <string name="openVpnSettings">باز کردن تنظیمات VPN</string>
 
-    <string name="notificationChannelDescription">RomaServer service notification</string>
-    <string name="notificationDialogTitle">RomaServer service</string>
-    <string name="notificationDialogMessage">Show the VPN state in the status bar?</string>
-    <string name="notificationSettingsDialogTitle">Notification settings</string>
-    <string name="notificationSettingsDialogMessage">To show notifications, you must enable notifications in the system settings</string>
-    <string name="openNotificationSettings">Open notification settings</string>
+    <string name="notificationChannelDescription">اعلان سرویس RomaServer</string>
+    <string name="notificationDialogTitle">سرویس RomaServer</string>
+    <string name="notificationDialogMessage">وضعیت VPN در نوار وضعیت نمایش داده شود؟</string>
+    <string name="notificationSettingsDialogTitle">تنظیمات اعلان</string>
+    <string name="notificationSettingsDialogMessage">برای نمایش اعلان‌ها باید اعلان‌ها را در تنظیمات سیستم فعال کنید</string>
+    <string name="openNotificationSettings">باز کردن تنظیمات اعلان</string>
 
-    <string name="tvNoFileBrowser">Please install a file management utility to browse files</string>
+    <string name="tvNoFileBrowser">برای مرور فایل‌ها لطفاً یک برنامهٔ مدیریت فایل نصب کنید</string>
 </resources>

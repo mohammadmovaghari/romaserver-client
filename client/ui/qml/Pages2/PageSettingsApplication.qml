@@ -176,20 +176,6 @@ PageType {
                 }
 
                 ListItemType {
-                    id: labelWithButtonLanguage
-
-                    Layout.fillWidth: true
-
-                    text: qsTr("Language")
-                    subtitle: LanguageUiController.currentLanguageName
-                    trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-
-                    onClicked: {
-                        selectLanguageDrawer.open()
-                    }
-                }
-
-                ListItemType {
                     id: labelWithButtonLogging
 
                     Layout.fillWidth: true
@@ -203,12 +189,7 @@ PageType {
                         PageController.goToPage(PageEnum.PageSettingsLogging)
                     }
                 }
-
             }
         }
-    }
-
-    SelectLanguageDrawer {
-        id: selectLanguageDrawer
     }
 }

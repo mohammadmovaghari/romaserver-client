@@ -4,7 +4,6 @@
         <file>Components/GamepadLoader.qml</file>
         <file>Components/InstalledAppsDrawer.qml</file>
         <file>Components/QuestionDrawer.qml</file>
-        <file>Components/SelectLanguageDrawer.qml</file>
         <file>Components/SubscriptionSummaryCard.qml</file>
         <file>Components/PanelDeviceListSheet.qml</file>
         <file>Components/PanelFormat.js</file>
