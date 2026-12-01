@@ -147,3 +147,19 @@ Each component is distributed under its own license as linked below.
 - Source: https://github.com/OpenVPN/tap-windows6
 - License: tap-windows6 license
 - License Text: https://github.com/OpenVPN/tap-windows6/blob/master/COPYING
+
+---
+
+## Vazirmatn
+
+- Source: https://github.com/rastikerdar/vazirmatn
+- License: SIL Open Font License 1.1
+- License Text: https://github.com/google/fonts/blob/main/ofl/vazirmatn/OFL.txt
+
+---
+
+## Fira Code
+
+- Source: https://github.com/tonsky/FiraCode
+- License: SIL Open Font License 1.1
+- License Text: https://github.com/google/fonts/blob/main/ofl/firacode/OFL.txt
