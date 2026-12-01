@@ -16,14 +16,23 @@ PageType {
     id: root
 
     property bool isCodeMode: false
+    property string errorMessage
+    property string errorCode
 
     isTabBarHidden: true
 
     Connections {
         target: PanelController
 
-        function onLoginFailed(message) {
-            PageController.showErrorMessage(message)
+        function onLoginFailed(message, code) {
+            root.errorMessage = message
+            root.errorCode = code
+        }
+
+        function onBusyChanged() {
+            if (PanelController.isBusy) {
+                root.errorMessage = ""
+            }
         }
 
         function onDeviceLimitReached(devices) {
@@ -89,14 +98,23 @@ PageType {
                                       : qsTr("Sign in with the username and password from your subscription")
             }
 
+            NotificationType {
+                Layout.fillWidth: true
+                Layout.topMargin: 20
+                visible: root.errorMessage !== ""
+                variant: root.errorCode === "too_many_attempts" || root.errorCode === "code_expired" ? NotificationType.Warning
+                                                                                                         : NotificationType.Error
+                text: root.errorMessage
+            }
+
             TextFieldType {
                 id: usernameField
 
                 Layout.fillWidth: true
-                Layout.topMargin: 24
+                Layout.topMargin: 16
                 visible: !root.isCodeMode
                 headerText: qsTr("Username")
-                textField.inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                textField.inputMethodHints: Qt.ImhPreferNumbers | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
                 textField.onAccepted: passwordField.textField.forceActiveFocus()
             }
 
@@ -108,6 +126,7 @@ PageType {
                 visible: !root.isCodeMode
                 headerText: qsTr("Password")
                 passwordToggle: true
+                textField.inputMethodHints: Qt.ImhPreferNumbers | Qt.ImhNoPredictiveText
                 textField.onAccepted: root.submit()
             }
 
@@ -115,7 +134,7 @@ PageType {
                 id: codeField
 
                 Layout.fillWidth: true
-                Layout.topMargin: 24
+                Layout.topMargin: 16
                 visible: root.isCodeMode
                 headerText: qsTr("Login code")
                 placeholderText: "XXXX-XXXX-XXXX"

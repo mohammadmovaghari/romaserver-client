@@ -75,6 +75,26 @@ PageType {
                 }
             }
 
+            NotificationType {
+                Layout.fillWidth: true
+                Layout.topMargin: 16
+                visible: PanelController.isOffline
+                variant: NotificationType.Warning
+                text: qsTr("The panel is unreachable. Saved configurations are used.")
+            }
+
+            NotificationType {
+                Layout.fillWidth: true
+                Layout.topMargin: 16
+                visible: PanelController.isUpdateAvailable
+                text: qsTr("Version %1 is available. %2").arg(PanelController.latestVersion).arg(PanelController.releaseNotes)
+
+                TapHandler {
+                    enabled: PanelController.updateUrl !== ""
+                    onTapped: Qt.openUrlExternally(PanelController.updateUrl)
+                }
+            }
+
             StatusBadgeType {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 24

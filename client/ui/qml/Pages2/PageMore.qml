@@ -30,7 +30,7 @@ PageType {
 
             NavigationBarType {
                 Layout.fillWidth: true
-                title: qsTr("More")
+                title: qsTr("Settings")
             }
 
             ListItemType {
@@ -80,7 +80,7 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
                 level: SectionHeaderType.Section
-                visible: telegramItem.visible || emailItem.visible || websiteItem.visible
+                visible: telegramItem.visible || emailItem.visible || websiteItem.visible || termsItem.visible || privacyItem.visible
                 headerText: qsTr("Support")
             }
 
@@ -122,6 +122,32 @@ PageType {
                 icon.source: "qrc:/images/controls/globe-2.svg"
                 trailingIconSource: "qrc:/images/controls/external-link.svg"
                 onClicked: Qt.openUrlExternally(root.support.website)
+            }
+
+            ListItemType {
+                id: termsItem
+
+                Layout.fillWidth: true
+                Layout.leftMargin: 16
+                Layout.rightMargin: 16
+                visible: PanelController.termsUrl !== ""
+                text: qsTr("Terms of use")
+                icon.source: "qrc:/images/controls/file-check-2.svg"
+                trailingIconSource: "qrc:/images/controls/external-link.svg"
+                onClicked: Qt.openUrlExternally(PanelController.termsUrl)
+            }
+
+            ListItemType {
+                id: privacyItem
+
+                Layout.fillWidth: true
+                Layout.leftMargin: 16
+                Layout.rightMargin: 16
+                visible: PanelController.privacyUrl !== ""
+                text: qsTr("Privacy policy")
+                icon.source: "qrc:/images/controls/shield.svg"
+                trailingIconSource: "qrc:/images/controls/external-link.svg"
+                onClicked: Qt.openUrlExternally(PanelController.privacyUrl)
             }
 
             ListItemType {

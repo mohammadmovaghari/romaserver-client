@@ -13,6 +13,12 @@ class PanelAccountController : public QObject
 public:
     using Callback = PanelApiClient::Callback;
 
+    enum class UpdateState {
+        None,
+        Optional,
+        Required
+    };
+
     explicit PanelAccountController(PanelApiClient *apiClient, SecureAppSettingsRepository *appSettingsRepository,
                                     QObject *parent = nullptr);
 
@@ -29,9 +35,13 @@ public:
     void removeDevice(const QString &deviceId, const Callback &done);
 
     QJsonObject cachedAppConfig() const;
+    UpdateState updateState() const;
+    QString updateUrl() const;
+    bool isMaintenance() const;
 
     static QString normalizedLoginCode(const QString &code);
     static bool isLoginQrPayload(const QString &payload);
+    static int compareVersions(const QString &left, const QString &right);
 
 signals:
     void loggedIn();

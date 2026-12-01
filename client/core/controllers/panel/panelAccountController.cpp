@@ -5,6 +5,7 @@
 #include <QSysInfo>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QVersionNumber>
 
 #include "core/repositories/secureAppSettingsRepository.h"
 #include "version.h"
@@ -28,6 +29,11 @@ namespace
         constexpr QLatin1String osVersion("os_version");
         constexpr QLatin1String appVersion("app_version");
         constexpr QLatin1String apiEndpoints("api_endpoints");
+        constexpr QLatin1String minAppVersion("min_app_version");
+        constexpr QLatin1String latestAppVersion("latest_app_version");
+        constexpr QLatin1String update("update");
+        constexpr QLatin1String maintenance("maintenance");
+        constexpr QLatin1String enabled("enabled");
     }
 
     QString platformName()
@@ -146,6 +152,39 @@ void PanelAccountController::removeDevice(const QString &deviceId, const Callbac
 QJsonObject PanelAccountController::cachedAppConfig() const
 {
     return QJsonDocument::fromJson(m_appSettingsRepository->panelData(appConfigKey)).object();
+}
+
+PanelAccountController::UpdateState PanelAccountController::updateState() const
+{
+    const QJsonObject config = cachedAppConfig();
+    const QString currentVersion = QStringLiteral(APP_VERSION);
+    if (compareVersions(currentVersion, config.value(key::minAppVersion).toString()) < 0) {
+        return UpdateState::Required;
+    }
+    if (compareVersions(currentVersion, config.value(key::latestAppVersion).toString()) < 0) {
+        return UpdateState::Optional;
+    }
+    return UpdateState::None;
+}
+
+QString PanelAccountController::updateUrl() const
+{
+    return cachedAppConfig().value(key::update).toObject().value(platformName() + QStringLiteral("_url")).toString();
+}
+
+bool PanelAccountController::isMaintenance() const
+{
+    return cachedAppConfig().value(key::maintenance).toObject().value(key::enabled).toBool();
+}
+
+int PanelAccountController::compareVersions(const QString &left, const QString &right)
+{
+    const QVersionNumber leftVersion = QVersionNumber::fromString(left.trimmed());
+    const QVersionNumber rightVersion = QVersionNumber::fromString(right.trimmed());
+    if (leftVersion.isNull() || rightVersion.isNull()) {
+        return 0;
+    }
+    return QVersionNumber::compare(leftVersion, rightVersion);
 }
 
 QString PanelAccountController::normalizedLoginCode(const QString &code)

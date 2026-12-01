@@ -20,18 +20,21 @@ PageType {
     property string protocolFilter: ""
 
     readonly property var protocolFamilies: {
-        const families = []
+        const counts = {}
+        const order = []
         const servers = PanelController.servers
         for (let i = 0; i < servers.length; ++i) {
             const services = servers[i].services || []
             for (let j = 0; j < services.length; ++j) {
                 const family = PanelFormat.protocolFamily(services[j].protocol)
-                if (families.indexOf(family) < 0) {
-                    families.push(family)
+                if (counts[family] === undefined) {
+                    counts[family] = 0
+                    order.push(family)
                 }
+                counts[family] += 1
             }
         }
-        return families
+        return order.map(family => ({ name: family, count: counts[family] }))
     }
 
     readonly property var visibleServices: {
@@ -105,11 +108,11 @@ PageType {
                     model: root.protocolFamilies
 
                     delegate: ChipType {
-                        required property string modelData
+                        required property var modelData
 
-                        text: modelData
-                        checked: root.protocolFilter === modelData
-                        onClicked: root.protocolFilter = modelData
+                        text: qsTr("%1 (%2)").arg(modelData.name).arg(modelData.count)
+                        checked: root.protocolFilter === modelData.name
+                        onClicked: root.protocolFilter = modelData.name
                     }
                 }
             }
@@ -123,8 +126,8 @@ PageType {
                     Layout.fillWidth: true
                     Layout.leftMargin: 16
                     Layout.rightMargin: 16
-                    text: modelData.server.name
-                    subtitle: modelData.service.title
+                    text: modelData.service.title
+                    subtitle: modelData.server.name
                     flagCode: PanelFormat.flagCode(modelData.server.country_code)
                     checked: modelData.service.id === PanelController.selectedServiceId
                     onClicked: PanelController.selectService(modelData.service.id)

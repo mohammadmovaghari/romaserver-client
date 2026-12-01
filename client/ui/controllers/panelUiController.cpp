@@ -15,6 +15,23 @@ namespace
         constexpr QLatin1String id("id");
         constexpr QLatin1String support("support");
         constexpr QLatin1String maintenance("maintenance");
+        constexpr QLatin1String message("message");
+        constexpr QLatin1String update("update");
+        constexpr QLatin1String latestAppVersion("latest_app_version");
+        constexpr QLatin1String releaseNotes("release_notes");
+        constexpr QLatin1String status("status");
+        constexpr QLatin1String termsUrl("terms_url");
+        constexpr QLatin1String privacyUrl("privacy_url");
+    }
+
+    namespace state
+    {
+        constexpr QLatin1String maintenance("maintenance");
+        constexpr QLatin1String updateRequired("update_required");
+        constexpr QLatin1String subscriptionExpired("subscription_expired");
+        constexpr QLatin1String trafficExhausted("traffic_exhausted");
+        constexpr QLatin1String accountDisabled("account_disabled");
+        constexpr QLatin1String noServers("no_servers");
     }
 
     namespace errorCode
@@ -37,11 +54,17 @@ PanelUiController::PanelUiController(PanelAccountController *accountController, 
         m_serversController->removeAll();
         m_account.clear();
         m_devices.clear();
+        m_areServersLoaded = false;
+        m_blockedByError.clear();
         emit accountChanged();
         emit devicesChanged();
         emit loggedInChanged();
     });
     connect(m_serversController, &PanelServersController::serversChanged, this, &PanelUiController::serversChanged);
+    connect(this, &PanelUiController::accountChanged, this, &PanelUiController::stateChanged);
+    connect(this, &PanelUiController::serversChanged, this, &PanelUiController::stateChanged);
+    connect(this, &PanelUiController::appConfigChanged, this, &PanelUiController::stateChanged);
+    connect(this, &PanelUiController::loggedInChanged, this, &PanelUiController::stateChanged);
     connect(m_serversController, &PanelServersController::serversChanged, this,
             &PanelUiController::selectedServiceChanged);
 }
@@ -90,6 +113,77 @@ QVariantMap PanelUiController::support() const
 QVariantMap PanelUiController::maintenance() const
 {
     return m_accountController->cachedAppConfig().value(key::maintenance).toObject().toVariantMap();
+}
+
+bool PanelUiController::isOffline() const
+{
+    return m_isOffline;
+}
+
+QString PanelUiController::blockingState() const
+{
+    if (m_accountController->isMaintenance()) {
+        return state::maintenance;
+    }
+    if (m_accountController->updateState() == PanelAccountController::UpdateState::Required) {
+        return state::updateRequired;
+    }
+    if (!isLoggedIn()) {
+        return {};
+    }
+
+    const QString status = m_account.value(key::status).toString();
+    if (status == QLatin1String("expired")) {
+        return state::subscriptionExpired;
+    }
+    if (status == QLatin1String("traffic_exhausted")) {
+        return state::trafficExhausted;
+    }
+    if (status == QLatin1String("disabled")) {
+        return state::accountDisabled;
+    }
+    if (!m_blockedByError.isEmpty()) {
+        return m_blockedByError;
+    }
+    if (m_areServersLoaded && m_serversController->servers().isEmpty()) {
+        return state::noServers;
+    }
+    return {};
+}
+
+bool PanelUiController::isUpdateAvailable() const
+{
+    return m_accountController->updateState() == PanelAccountController::UpdateState::Optional;
+}
+
+QString PanelUiController::latestVersion() const
+{
+    return m_accountController->cachedAppConfig().value(key::latestAppVersion).toString();
+}
+
+QString PanelUiController::releaseNotes() const
+{
+    return m_accountController->cachedAppConfig().value(key::update).toObject().value(key::releaseNotes).toString();
+}
+
+QString PanelUiController::termsUrl() const
+{
+    return m_accountController->cachedAppConfig().value(key::termsUrl).toString();
+}
+
+QString PanelUiController::privacyUrl() const
+{
+    return m_accountController->cachedAppConfig().value(key::privacyUrl).toString();
+}
+
+QString PanelUiController::updateUrl() const
+{
+    return m_accountController->updateUrl();
+}
+
+QString PanelUiController::maintenanceMessage() const
+{
+    return m_accountController->cachedAppConfig().value(key::maintenance).toObject().value(key::message).toString();
 }
 
 void PanelUiController::login(const QString &username, const QString &password)
@@ -141,7 +235,7 @@ void PanelUiController::handleLoginReply(const PanelReply &reply)
     }
 
     m_pendingLogin = {};
-    emit loginFailed(messageFor(reply));
+    emit loginFailed(messageFor(reply), reply.errorCode);
 }
 
 void PanelUiController::logout()
@@ -171,6 +265,9 @@ void PanelUiController::refreshAccountAndServers()
         setBusy(false);
         if (reply.isSuccess()) {
             m_account = reply.body.toVariantMap();
+            if (m_account.value(key::status).toString() == QLatin1String("active")) {
+                m_blockedByError.clear();
+            }
             emit accountChanged();
         } else {
             reportFailure(reply);
@@ -182,7 +279,11 @@ void PanelUiController::refreshAccountAndServers()
         setBusy(false);
         if (!reply.isSuccess() && !reply.isNotModified()) {
             reportFailure(reply);
+            return;
         }
+        m_areServersLoaded = true;
+        m_isOffline = false;
+        emit stateChanged();
     });
 }
 
@@ -221,12 +322,19 @@ void PanelUiController::selectService(const QString &serviceId)
 
 void PanelUiController::reportFailure(const PanelReply &reply)
 {
+    if (reply.networkError != m_isOffline) {
+        m_isOffline = reply.networkError;
+        emit stateChanged();
+    }
+
     if (reply.httpStatus == 401) {
         return;
     }
     if (reply.errorCode == errorCode::subscriptionExpired || reply.errorCode == errorCode::accountDisabled
         || reply.errorCode == errorCode::trafficExhausted) {
-        emit subscriptionBlocked(messageFor(reply));
+        m_blockedByError =
+                reply.errorCode == errorCode::accountDisabled ? QString(state::accountDisabled) : reply.errorCode;
+        emit stateChanged();
         return;
     }
     emit requestFailed(messageFor(reply));

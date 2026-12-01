@@ -47,10 +47,6 @@ PageType {
         function onRequestFailed(message) {
             PageController.showErrorMessage(message)
         }
-
-        function onSubscriptionBlocked(message) {
-            PageController.showErrorMessage(message)
-        }
     }
 
     Connections {
@@ -322,6 +318,12 @@ PageType {
         }
     }
 
+    PanelBlockingOverlay {
+        anchors.fill: parent
+        z: 10
+        onAccountRequested: root.openTab(2, PageEnum.PageSubscription)
+    }
+
     TabBarType {
         id: tabBar
 
@@ -353,13 +355,13 @@ PageType {
         }
 
         TabBarButtonType {
-            text: qsTr("Subscription")
+            text: qsTr("Account")
             icon.source: "qrc:/images/controls/shield.svg"
             onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageSubscription)
         }
 
         TabBarButtonType {
-            text: qsTr("More")
+            text: qsTr("Settings")
             icon.source: "qrc:/images/controls/sliders.svg"
             onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageMore)
         }

@@ -33,6 +33,9 @@
         <file>Components/SubscriptionSummaryCard.qml</file>
         <file>Components/PanelDeviceListSheet.qml</file>
         <file>Components/PanelFormat.js</file>
+        <file>Components/PanelStateView.qml</file>
+        <file>Components/UsageDonut.qml</file>
+        <file>Components/PanelBlockingOverlay.qml</file>
         <file>Components/TermsAndPrivacyText.qml</file>
         <file>Components/TransportProtoSelector.qml</file>
         <file>Components/AddSitePanel.qml</file>

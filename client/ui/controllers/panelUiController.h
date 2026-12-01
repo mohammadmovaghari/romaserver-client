@@ -23,6 +23,15 @@ class PanelUiController : public QObject
     Q_PROPERTY(QString selectedServiceId READ selectedServiceId NOTIFY selectedServiceChanged)
     Q_PROPERTY(QVariantMap support READ support NOTIFY appConfigChanged)
     Q_PROPERTY(QVariantMap maintenance READ maintenance NOTIFY appConfigChanged)
+    Q_PROPERTY(bool isOffline READ isOffline NOTIFY stateChanged)
+    Q_PROPERTY(QString blockingState READ blockingState NOTIFY stateChanged)
+    Q_PROPERTY(bool isUpdateAvailable READ isUpdateAvailable NOTIFY stateChanged)
+    Q_PROPERTY(QString latestVersion READ latestVersion NOTIFY stateChanged)
+    Q_PROPERTY(QString releaseNotes READ releaseNotes NOTIFY stateChanged)
+    Q_PROPERTY(QString termsUrl READ termsUrl NOTIFY stateChanged)
+    Q_PROPERTY(QString privacyUrl READ privacyUrl NOTIFY stateChanged)
+    Q_PROPERTY(QString updateUrl READ updateUrl NOTIFY stateChanged)
+    Q_PROPERTY(QString maintenanceMessage READ maintenanceMessage NOTIFY stateChanged)
 
 public:
     explicit PanelUiController(PanelAccountController *accountController, PanelServersController *serversController,
@@ -37,6 +46,15 @@ public:
     QString selectedServiceId() const;
     QVariantMap support() const;
     QVariantMap maintenance() const;
+    bool isOffline() const;
+    QString blockingState() const;
+    bool isUpdateAvailable() const;
+    QString latestVersion() const;
+    QString releaseNotes() const;
+    QString termsUrl() const;
+    QString privacyUrl() const;
+    QString updateUrl() const;
+    QString maintenanceMessage() const;
 
 public slots:
     void login(const QString &username, const QString &password);
@@ -57,11 +75,11 @@ signals:
     void serversChanged();
     void selectedServiceChanged();
     void appConfigChanged();
+    void stateChanged();
 
-    void loginFailed(const QString &message);
+    void loginFailed(const QString &message, const QString &code);
     void deviceLimitReached(const QVariantList &devices);
     void requestFailed(const QString &message);
-    void subscriptionBlocked(const QString &message);
 
 private:
     struct PendingLogin
@@ -86,6 +104,9 @@ private:
     QVariantMap m_account;
     QVariantList m_devices;
     int m_busyCount = 0;
+    bool m_areServersLoaded = false;
+    bool m_isOffline = false;
+    QString m_blockedByError;
 };
 
 #endif // PANELUICONTROLLER_H
