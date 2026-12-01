@@ -73,24 +73,6 @@ PageType {
             root.openTab(3, PageEnum.PageMore)
         }
 
-        function onGoToPageViewConfig() {
-            var pagePath = PageController.getPagePath(PageEnum.PageSetupWizardViewConfig)
-            tabBarStackView.push(pagePath, { "objectName" : pagePath }, StackView.PushTransition)
-        }
-
-        function onGoToShareConnectionPage(headerText, configContentHeaderText, configCaption, configExtension, configFileName) {
-            var pagePath = PageController.getPagePath(PageEnum.PageShareConnection)
-            tabBarStackView.push(pagePath,
-                                 { "objectName" : pagePath,
-                                     "headerText" : headerText,
-                                     "configContentHeaderText" : configContentHeaderText,
-                                     "configCaption" : configCaption,
-                                     "configExtension" : configExtension,
-                                     "configFileName" : configFileName
-                                 },
-                                 StackView.PushTransition)
-        }
-
         function onDisableControls(disabled) {
             isControlsDisabled = disabled
         }
@@ -141,89 +123,10 @@ PageType {
     }
 
     Connections {
-        target: ConnectionController
-
-        function onNoInstalledContainers() {
-            PageController.setTriggeredByConnectButton(true)
-
-            ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-            PageController.goToPage(PageEnum.PageSetupWizardEasy)
-        }
-    }
-
-    Connections {
-        target: InstallController
-
-        function onInstallationErrorOccurred(error) {
-            PageController.showBusyIndicator(false)
-
-            PageController.showErrorMessage(error)
-
-            var needCloseCurrentPage = false
-            var currentPageName = tabBarStackView.currentItem.objectName
-
-            if (currentPageName === PageController.getPagePath(PageEnum.PageSetupWizardInstalling)) {
-                needCloseCurrentPage = true
-            } else if (currentPageName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                needCloseCurrentPage = true
-            }
-            if (needCloseCurrentPage) {
-                PageController.closePage()
-            }
-        }
-
-        function onWrongInstallationUser(message) {
-            onInstallationErrorOccurred(message)
-        }
-
-        function onUpdateContainerFinished(message, closePage) {
-            PageController.showNotificationMessage(message)
-            if (closePage) {
-                PageController.closePage()
-            }
-        }
-
-        function onCachedProfileCleared(message) {
-            PageController.showNotificationMessage(message)
-        }
-
-        function onRemoveServerFinished(finishedMessage) {
-            if (!ServersUiController.getServersCount()) {
-                PageController.goToPageHome()
-            } else {
-                PageController.goToStartPage()
-                PageController.goToPage(PageEnum.PageSettingsServersList)
-            }
-            PageController.showNotificationMessage(finishedMessage)
-        }
-
-        function onRemoveAllContainersFinished(finishedMessage) {
-            if (tabBarStackView.currentItem.objectName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                PageController.closePage()
-            }
-            PageController.showNotificationMessage(finishedMessage)
-        }
-
-        function onRemoveContainerFinished(finishedMessage) {
-            if (tabBarStackView.currentItem.objectName === PageController.getPagePath(PageEnum.PageDeinstalling)) {
-                PageController.closePage()
-            }
-            PageController.closePage()
-            PageController.showNotificationMessage(finishedMessage)
-        }
-    }
-
-    Connections {
         target: ImportController
 
         function onImportErrorOccurred(error, goToPageHome) {
             PageController.showErrorMessage(error)
-        }
-
-        function onRestoreAppConfig(data) {
-            PageController.showBusyIndicator(true)
-            SettingsController.restoreAppConfigFromData(data)
-            PageController.showBusyIndicator(false)
         }
     }
 
@@ -234,65 +137,12 @@ PageType {
             PageController.showNotificationMessage(qsTr("Logging was disabled after 14 days, log files were deleted"))
         }
 
-        function onRestoreBackupFinished() {
-            PageController.showNotificationMessage(qsTr("Settings restored from backup file"))
-            PageController.goToPageHome()
-        }
-
         function onLoggingStateChanged() {
             if (SettingsController.isLoggingEnabled) {
                 var message = qsTr("Logging is enabled. Note that logs will be automatically" +
                                    "disabled after 14 days, and all log files will be deleted.")
                 PageController.showNotificationMessage(message)
             }
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onErrorOccurred(error) {
-            PageController.showErrorMessage(error)
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onApiConfigRemoved(message) {
-            PageController.showNotificationMessage(message)
-        }
-
-        function onApiServerRemoved(message) {
-            if (!ServersUiController.getServersCount()) {
-                PageController.goToPageHome()
-            } else {
-                PageController.goToStartPage()
-                PageController.goToPage(PageEnum.PageSettingsServersList)
-            }
-            PageController.showNotificationMessage(message)
-        }
-
-        function onInstallServerFromApiFinished(message, preferredDefaultIndex) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
-        }
-
-        function onBackgroundPurchaseCompleted(message) {
-            if (!root.isTabBarShown) {
-                PageController.goToPageHome()
-            }
-            PageController.showNotificationMessage(message)
-        }
-
-        function onChangeApiCountryFinished(message) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
-        }
-
-        function onReloadServerFromApiFinished(message) {
-            PageController.goToPageHome()
-            PageController.showNotificationMessage(message)
         }
     }
 

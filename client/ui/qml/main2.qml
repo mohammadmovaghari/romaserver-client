@@ -90,14 +90,6 @@ Window  {
             popupNotificationMessage.show(message)
         }
 
-        function onShowPassphraseRequestDrawer() {
-            privateKeyPassphraseDrawer.open()
-        }
-
-        function onGoToPageSettingsBackup() {
-            PageController.goToPage(PageEnum.PageSettingsBackup)
-        }
-
         function onShowBusyIndicator(visible) {
             busyIndicator.visible = visible
             PageController.disableControls(visible)
@@ -138,132 +130,8 @@ Window  {
         duration: 0
     }
 
-    CaptchaDialogType {
-        id: captchaDialog
-
-        onCaptchaSolved: function(captchaId, solution) {
-            PageController.showBusyIndicator(true)
-            Qt.callLater(function() {
-                SubscriptionUiController.onCaptchaSolved(captchaId, solution)
-            })
-        }
-
-        onRefreshCaptchaRequested: function() {
-            SubscriptionUiController.onRefreshCaptchaRequested()
-        }
-    }
-
-    SheetType {
-        id: privateKeyPassphraseDrawer
-
-        property bool isCloseByUser: false
-
-        expandedHeight: windowHeight * 0.35 + PageController.safeAreaBottomMargin + PageController.imeHeight
-
-        onAboutToShow: {
-            PageController.showBusyIndicator(false)
-        }
-
-        onOpened: {
-            passphrase.textField.text = ""
-            passphrase.textField.forceActiveFocus()
-        }
-
-        onAboutToHide: {
-            if (privateKeyPassphraseDrawer.isCloseByUser === false) {
-                privateKeyPassphraseDrawer.isCloseByUser = true
-                PageController.passphraseRequestDrawerClosed("")
-            }
-
-            if (passphrase.textField.text !== "") {
-                PageController.showBusyIndicator(true)
-            }
-        }
-
-        ColumnLayout {
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.topMargin: 16
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
-
-            TextFieldType {
-                id: passphrase
-
-                Layout.fillWidth: true
-                headerText: qsTr("Private key passphrase")
-                passwordToggle: true
-            }
-
-            ButtonType {
-                id: saveButton
-                variant: ButtonType.Secondary
-
-                Layout.fillWidth: true
-
-                text: qsTr("Save")
-
-                onClicked: {
-                    privateKeyPassphraseDrawer.isCloseByUser = true
-                    privateKeyPassphraseDrawer.close()
-                    PageController.passphraseRequestDrawerClosed(passphrase.textField.text)
-                }
-            }
-        }
-    }
-
     QuestionDrawer {
         id: questionDrawer
-    }
-
-    SubscriptionExpiredDrawer {
-        id: subscriptionExpiredDrawer
-    }
-
-    Connections {
-        target: PageController
-
-        function onUnsupportedConnectDrawerRequested() {
-            root.showUnsupportedConnectDrawer()
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onSubscriptionExpiredOnServer() {
-            subscriptionExpiredDrawer.open()
-        }
-
-        function onCaptchaRequired(captchaId, captchaImageBase64, hint) {
-            if (captchaDialog.opened) {
-                PageController.showBusyIndicator(false)
-            }
-            captchaDialog.captchaId = captchaId
-            captchaDialog.captchaImageBase64 = captchaImageBase64
-            captchaDialog.hint = hint
-            captchaDialog.open()
-        }
-
-        function onCaptchaFlowDismissRequested() {
-            PageController.showBusyIndicator(false)
-            captchaDialog.close()
-        }
-
-        function onErrorOccurred(error) {
-            if (captchaDialog.opened) {
-                PageController.showBusyIndicator(false)
-            }
-        }
-    }
-
-    Connections {
-        target: SubscriptionUiController
-
-        function onRenewalLinkReceived(url) {
-            Qt.openUrlExternally(url)
-        }
     }
 
     LoadingOverlayType {
@@ -273,28 +141,6 @@ Window  {
         z: 1
 
         blurSource: pageStart
-    }
-
-    function showUnsupportedConnectDrawer() {
-        let headerText = qsTr("This subscription format is no longer supported")
-        let descriptionText = qsTr("This legacy Amnezia subscription type can no longer be used to connect in this application version.\nRemove the server from the app to continue.")
-        let yesButtonText = qsTr("Continue")
-        let noButtonText = qsTr("Cancel")
-
-        let yesButtonFunction = function() {
-            if (ConnectionController.isConnected) {
-                PageController.showNotificationMessage(qsTr("Cannot remove server during active connection"))
-                return
-            }
-
-            PageController.showBusyIndicator(true)
-            InstallController.removeServer(ServersUiController.defaultServerId)
-            PageController.showBusyIndicator(false)
-        }
-        let noButtonFunction = function() {
-        }
-
-        showQuestionDrawer(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
     }
 
     Connections {

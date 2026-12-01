@@ -176,62 +176,6 @@ PageType {
                 }
 
                 ListItemType {
-                    id: switcherNewsNotificationEnabledRow
-
-                    Layout.fillWidth: true
-
-                    visible: ServersUiController.hasServersFromGatewayApi
-
-                    text: qsTr("News Notification")
-                    subtitle: qsTr("Show a notification icon for unread news")
-
-                    onClicked: {
-                        switcherNewsNotificationEnabled.toggle()
-                        switcherNewsNotificationEnabled.toggled()
-                    }
-
-                    SwitchType {
-                        id: switcherNewsNotificationEnabled
-
-                        focusPolicy: Qt.NoFocus
-
-                        checked: SettingsController.isNewsNotificationsEnabled()
-                        onToggled: function() {
-                            if (checked !== SettingsController.isNewsNotificationsEnabled()) {
-                                SettingsController.toggleNewsNotificationsEnabled(checked)
-                            }
-                        }
-                    }
-                }
-
-                ListItemType {
-                    id: switcherAutoUpdateCheckRow
-
-                    Layout.fillWidth: true
-
-                    text: qsTr("Check for updates automatically")
-                    subtitle: qsTr("Check for a new app version at startup")
-
-                    onClicked: {
-                        switcherAutoUpdateCheck.toggle()
-                        switcherAutoUpdateCheck.toggled()
-                    }
-
-                    SwitchType {
-                        id: switcherAutoUpdateCheck
-
-                        focusPolicy: Qt.NoFocus
-
-                        checked: SettingsController.isAutoUpdateCheckEnabled()
-                        onToggled: function() {
-                            if (checked !== SettingsController.isAutoUpdateCheckEnabled()) {
-                                SettingsController.toggleAutoUpdateCheckEnabled(checked)
-                            }
-                        }
-                    }
-                }
-
-                ListItemType {
                     id: labelWithButtonLanguage
 
                     Layout.fillWidth: true
@@ -253,42 +197,13 @@ PageType {
                     text: qsTr("Logging")
                     subtitle: SettingsController.isLoggingEnabled ? qsTr("Enabled") : qsTr("Disabled")
                     trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+                    showSeparator: false
 
                     onClicked: {
                         PageController.goToPage(PageEnum.PageSettingsLogging)
                     }
                 }
 
-                ListItemType {
-                    id: labelWithButtonReset
-
-                    Layout.fillWidth: true
-
-                    text: qsTr("Reset settings and remove all data from the application")
-                    trailingIconSource: "qrc:/images/controls/chevron-right.svg"
-                    destructive: true
-                    showSeparator: false
-
-                    onClicked: {
-                        var headerText = qsTr("Reset settings and remove all data from the application?")
-                        var descriptionText = qsTr("All settings will be reset to default. All installed AmneziaVPN services will still remain on the server.")
-                        var yesButtonText = qsTr("Continue")
-                        var noButtonText = qsTr("Cancel")
-
-                        var yesButtonFunction = function() {
-                            if (ServersUiController.isDefaultServerCurrentlyProcessed() && ConnectionController.isConnected) {
-                                PageController.showNotificationMessage(qsTr("Cannot reset settings during active connection"))
-                            } else {
-                                SettingsController.clearSettings()
-                                PageController.goToPageHome()
-                            }
-                        }
-                        var noButtonFunction = function() {
-                        }
-
-                        Dialogs.askQuestion(headerText, descriptionText, yesButtonText, noButtonText, yesButtonFunction, noButtonFunction)
-                    }
-                }
             }
         }
     }
