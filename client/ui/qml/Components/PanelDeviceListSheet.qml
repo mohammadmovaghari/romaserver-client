@@ -17,9 +17,6 @@ SheetType {
     property string headerText
     property string descriptionText
     property var devices: []
-    property string actionText
-
-    signal deviceChosen(string deviceId)
 
     expandedHeight: Math.min(windowHeight * 0.8, content.implicitHeight + 8 + PageController.safeAreaBottomMargin)
 
@@ -54,12 +51,10 @@ SheetType {
                     Layout.fillWidth: true
                     Layout.leftMargin: 16
                     Layout.rightMargin: 16
-                    interactive: root.actionText !== ""
+                    interactive: false
                     text: modelData.name || modelData.device_name || ""
                     subtitle: modelData.server_name || modelData.app_version || ""
                     icon.source: PanelFormat.platformIcon(modelData.platform)
-                    trailingIconSource: root.actionText !== "" ? "qrc:/images/controls/log-out.svg" : ""
-                    onClicked: root.deviceChosen(modelData.id || modelData.device_id)
                 }
             }
 

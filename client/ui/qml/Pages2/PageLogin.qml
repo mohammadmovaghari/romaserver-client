@@ -10,7 +10,6 @@ import "./"
 import "../Controls2"
 import "../Controls2/TextTypes"
 import "../Config"
-import "../Components"
 
 PageType {
     id: root
@@ -36,8 +35,7 @@ PageType {
         }
 
         function onDeviceLimitReached(devices) {
-            deviceLimitSheet.devices = devices
-            deviceLimitSheet.open()
+            PageController.goToPage(PageEnum.PageDeviceLimit, true, { "devices": devices })
         }
     }
 
@@ -178,25 +176,6 @@ PageType {
 
             Item {
                 Layout.preferredHeight: 24 + PageController.safeAreaBottomMargin
-            }
-        }
-    }
-
-    PanelDeviceListSheet {
-        id: deviceLimitSheet
-
-        headerText: qsTr("Device limit reached")
-        descriptionText: qsTr("Choose a device to sign out. This device will take its place.")
-        actionText: qsTr("Sign out")
-
-        onDeviceChosen: function(deviceId) {
-            PanelController.loginReplacingDevice(deviceId)
-            deviceLimitSheet.close()
-        }
-
-        onClosed: {
-            if (!PanelController.isBusy) {
-                PanelController.cancelDeviceReplacement()
             }
         }
     }

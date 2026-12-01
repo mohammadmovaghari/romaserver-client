@@ -51,3 +51,14 @@ function flagCode(countryCode) {
     const code = (countryCode || "").toUpperCase()
     return code === "XX" ? "" : code
 }
+
+function platformName(platform) {
+    switch (platform) {
+    case "android": return "Android"
+    case "ios": return "iOS"
+    case "windows": return "Windows"
+    case "macos": return "macOS"
+    case "linux": return "Linux"
+    default: return platform || ""
+    }
+}

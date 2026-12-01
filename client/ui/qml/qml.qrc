@@ -92,6 +92,7 @@
         <file>Pages2/PageSubscription.qml</file>
         <file>Pages2/PageMore.qml</file>
         <file>Pages2/PageDevices.qml</file>
+        <file>Pages2/PageDeviceLimit.qml</file>
 
         <file>Controls2/MinMaxRowType.qml</file>
         <file>Controls2/NavigationBarType.qml</file>

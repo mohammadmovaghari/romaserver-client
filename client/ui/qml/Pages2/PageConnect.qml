@@ -18,11 +18,25 @@ PageType {
 
     readonly property var selection: PanelFormat.findService(PanelController.servers, PanelController.selectedServiceId)
 
+    readonly property bool isConnecting: ConnectionController.isConnectionInProgress && !ConnectionController.isConnected
+
+    property bool hasConnectionFailed: false
+
+    onIsConnectingChanged: {
+        if (root.isConnecting) {
+            root.hasConnectionFailed = false
+        }
+    }
+
     signal serversRequested()
     signal subscriptionRequested()
 
     Connections {
         target: ConnectionController
+
+        function onConnectionErrorOccurred(errorCode) {
+            root.hasConnectionFailed = true
+        }
 
         function onPanelConnectionRefused(message, activeSessions) {
             if (activeSessions.length > 0) {
@@ -95,12 +109,30 @@ PageType {
                 }
             }
 
+            NotificationType {
+                Layout.fillWidth: true
+                Layout.topMargin: 16
+                visible: root.hasConnectionFailed && !root.isConnecting
+                variant: NotificationType.Error
+                text: qsTr("Could not connect. Try another service.")
+            }
+
             StatusBadgeType {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 24
                 dot: true
-                variant: ConnectionController.isConnected ? StatusBadgeType.Success : StatusBadgeType.Neutral
-                text: ConnectionController.isConnected ? qsTr("Connected · protected") : qsTr("Not connected")
+                variant: ConnectionController.isConnected ? StatusBadgeType.Success
+                         : root.isConnecting ? StatusBadgeType.Warning : StatusBadgeType.Neutral
+                text: ConnectionController.isConnected ? qsTr("Connected · protected")
+                      : root.isConnecting ? qsTr("Connecting…") : qsTr("Not connected")
+            }
+
+            CaptionTextType {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 8
+                visible: root.isConnecting
+                color: AmneziaStyle.color.textTertiary
+                text: qsTr("Getting permission from the panel")
             }
 
             ConnectButton {
@@ -108,6 +140,15 @@ PageType {
                 Layout.topMargin: 28
                 Layout.bottomMargin: 28
                 enabled: root.selection !== null
+            }
+
+            ButtonType {
+                Layout.fillWidth: true
+                Layout.bottomMargin: 16
+                visible: root.isConnecting
+                variant: ButtonType.Secondary
+                text: qsTr("Cancel")
+                onClicked: ConnectionController.closeConnection()
             }
 
             ListItemType {

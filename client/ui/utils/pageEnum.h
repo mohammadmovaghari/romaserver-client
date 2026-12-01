@@ -100,6 +100,7 @@ namespace PageLoader
         PageSubscription,
         PageMore,
         PageDevices,
+        PageDeviceLimit,
     };
     Q_ENUM_NS(PageEnum)
 
