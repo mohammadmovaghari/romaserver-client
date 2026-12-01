@@ -85,6 +85,45 @@ namespace
         }
         return ConfigTypes::Invalid;
     }
+
+    struct OpenVpnInlineCredentials
+    {
+        QString config;
+        QString userName;
+        QString password;
+    };
+
+    OpenVpnInlineCredentials takeOpenVpnInlineCredentials(const QString &config)
+    {
+        static const QRegularExpression inlineAuthBlock(
+                QStringLiteral("<auth-user-pass>[ \\t]*\\r?\\n(.*?)</auth-user-pass>[ \\t]*\\r?\\n?"),
+                QRegularExpression::DotMatchesEverythingOption);
+        static const QRegularExpression authDirective(QStringLiteral("^[ \\t]*auth-user-pass(?:[ \\t][^\\r\\n]*)?$"),
+                                                      QRegularExpression::MultilineOption);
+
+        OpenVpnInlineCredentials result { config, {}, {} };
+        const QRegularExpressionMatch match = inlineAuthBlock.match(config);
+        if (!match.hasMatch()) {
+            return result;
+        }
+
+        QStringList lines = match.captured(1).split(QLatin1Char('\n'));
+        for (QString &line : lines) {
+            if (line.endsWith(QLatin1Char('\r'))) {
+                line.chop(1);
+            }
+        }
+
+        result.userName = lines.value(0);
+        result.password = lines.value(1);
+        result.config.remove(match.capturedStart(), match.capturedLength());
+        if (authDirective.match(result.config).hasMatch()) {
+            result.config.replace(authDirective, QStringLiteral("auth-user-pass"));
+        } else {
+            result.config.append(QStringLiteral("\nauth-user-pass\n"));
+        }
+        return result;
+    }
 } // namespace
 
 ImportController::ImportController(SecureServersRepository* serversRepository,
@@ -493,8 +532,14 @@ ConfigTypes ImportController::checkConfigFormat(const QString &config) const
 
 QJsonObject ImportController::extractOpenVpnConfig(const QString &data) const
 {
+    const OpenVpnInlineCredentials credentials = takeOpenVpnInlineCredentials(data);
+
     QJsonObject openVpnConfig;
-    openVpnConfig[configKey::config] = data;
+    openVpnConfig[configKey::config] = credentials.config;
+    if (!credentials.userName.isEmpty()) {
+        openVpnConfig[configKey::userName] = credentials.userName;
+        openVpnConfig[configKey::password] = credentials.password;
+    }
 
     QJsonObject lastConfig;
     lastConfig[configKey::lastConfig] = QString(QJsonDocument(openVpnConfig).toJson());

@@ -5,6 +5,8 @@ import CryptoKit
 
 struct OpenVPNConfig: Decodable {
     let config: String
+    let userName: String?
+    let password: String?
     let splitTunnelType: Int
     let splitTunnelSites: [String]
 }
@@ -41,7 +43,10 @@ extension PacketTunnelProvider {
             if openVpnRedirectGatewayDef1 {
                 ovpnLog(.info, title: "IPv4Routes", message: "redirect-gateway def1 detected")
             }
-            setupAndlaunchOpenVPN(withConfig: ovpnConfiguration, completionHandler: completionHandler)
+            setupAndlaunchOpenVPN(withConfig: ovpnConfiguration,
+                                  userName: openVPNConfig.userName,
+                                  password: openVPNConfig.password,
+                                  completionHandler: completionHandler)
         } catch {
             ovpnLog(.error, message: "Can't parse OpenVPN config: \(error.localizedDescription)")
             return
@@ -78,6 +83,8 @@ extension PacketTunnelProvider {
     }
 
     private func setupAndlaunchOpenVPN(withConfig ovpnConfiguration: Data,
+                                       userName: String?,
+                                       password: String?,
                                        completionHandler: @escaping (Error?) -> Void) {
         ovpnLog(.info, message: "Setup and launch")
 
@@ -200,8 +207,17 @@ extension PacketTunnelProvider {
             return
         }
 
-        if evaluation?.autologin == false {
-            ovpnLog(.info, message: "Implement login with user credentials")
+        if let userName, !userName.isEmpty {
+            let credentials = OpenVPNCredentials()
+            credentials.username = userName
+            credentials.password = password
+            do {
+                try ovpnAdapter?.provide(credentials: credentials)
+            } catch {
+                ovpnLog(.error, title: "Credentials", message: "provide failed: \((error as NSError).domain)#\((error as NSError).code)")
+                completionHandler(error)
+                return
+            }
         }
         if let evaluation {
             ovpnLog(.info, title: "ConfigEval", message: "autologin=\(evaluation.autologin) externalPki=\(evaluation.externalPki)")

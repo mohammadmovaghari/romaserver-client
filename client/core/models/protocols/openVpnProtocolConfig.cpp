@@ -100,6 +100,10 @@ QJsonObject OpenVpnClientConfig::toJson() const
     if (!clientId.isEmpty()) {
         obj[configKey::clientId] = clientId;
     }
+    if (!userName.isEmpty()) {
+        obj[configKey::userName] = userName;
+        obj[configKey::password] = password;
+    }
     obj[configKey::blockOutsideDns] = blockOutsideDns;
     
     return obj;
@@ -111,6 +115,8 @@ OpenVpnClientConfig OpenVpnClientConfig::fromJson(const QJsonObject& json)
     
     config.nativeConfig = json.value(configKey::config).toString();
     config.clientId = json.value(configKey::clientId).toString();
+    config.userName = json.value(configKey::userName).toString();
+    config.password = json.value(configKey::password).toString();
     config.blockOutsideDns = json.value(configKey::blockOutsideDns).toBool(false);
     
     return config;

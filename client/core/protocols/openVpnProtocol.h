@@ -38,6 +38,7 @@ private:
     void killOpenVpnProcess();
     void sendByteCount();
     void sendInitialData();
+    void sendCredentials();
     void sendManagementCommand(const QString& command);
 
     const QString m_managementHost = "127.0.0.1";
@@ -47,6 +48,8 @@ private:
     QString m_configFileName;
     QJsonObject m_configData;
     QTemporaryFile m_configFile;
+    QString m_userName;
+    QString m_password;
 
     uint selectMgmtPort();
 
