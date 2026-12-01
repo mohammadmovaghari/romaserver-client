@@ -45,7 +45,6 @@ AndroidController::AndroidController() : QObject()
         this, &AndroidController::serviceError, this,
         [this]() {
             qDebug() << "Android event: service error";
-            // todo: add error message
             emit connectionStateChanged(Vpn::ConnectionState::Error);
         },
         Qt::QueuedConnection);
@@ -92,6 +91,7 @@ bool AndroidController::initialize()
         {"onStatus", "(I)V", reinterpret_cast<void *>(onStatus)},
         {"onServiceDisconnected", "()V", reinterpret_cast<void *>(onServiceDisconnected)},
         {"onServiceError", "()V", reinterpret_cast<void *>(onServiceError)},
+        {"onServiceErrorDetails", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onServiceErrorDetails)},
         {"onVpnPermissionRejected", "()V", reinterpret_cast<void *>(onVpnPermissionRejected)},
         {"onNotificationStateChanged", "()V", reinterpret_cast<void *>(onNotificationStateChanged)},
         {"onVpnStateChanged", "(I)V", reinterpret_cast<void *>(onVpnStateChanged)},
@@ -587,6 +587,16 @@ void AndroidController::onServiceError(JNIEnv *env, jobject thiz)
     Q_UNUSED(thiz);
 
     emit AndroidController::instance()->serviceError();
+}
+
+// static
+void AndroidController::onServiceErrorDetails(JNIEnv *env, jobject thiz, jstring message)
+{
+    Q_UNUSED(thiz);
+
+    const QString details = AndroidUtils::convertJString(env, message);
+    qWarning().noquote() << "Android service error:" << details;
+    emit AndroidController::instance()->serviceErrorDetails(details);
 }
 
 // static

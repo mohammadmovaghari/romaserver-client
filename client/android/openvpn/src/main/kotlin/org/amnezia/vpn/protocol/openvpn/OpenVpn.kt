@@ -18,6 +18,8 @@ import org.amnezia.vpn.util.net.getLocalNetworks
 import org.amnezia.vpn.util.net.parseInetAddress
 import org.json.JSONObject
 
+private val AUTH_USER_PASS_REGEX = Regex("^\\s*auth-user-pass\\s*$", RegexOption.MULTILINE)
+
 open class OpenVpn : Protocol() {
 
     private var openVpnClient: OpenVpnClient? = null
@@ -110,7 +112,12 @@ open class OpenVpn : Protocol() {
 
     private fun provideCredentials(client: OpenVpnClient, openVpnConfigData: JSONObject) {
         val userName = openVpnConfigData.optString("userName")
-        if (userName.isEmpty()) return
+        if (userName.isEmpty()) {
+            if (AUTH_USER_PASS_REGEX.containsMatchIn(openVpnConfigData.getString("config"))) {
+                throw BadConfigException("OpenVPN profile requires a username and password, but none were received")
+            }
+            return
+        }
 
         val credentials = ClientAPI_ProvideCreds()
         credentials.username = userName

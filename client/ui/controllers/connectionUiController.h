@@ -4,11 +4,11 @@
 #include <QObject>
 
 #include "core/controllers/connectionController.h"
+#include "core/controllers/serversController.h"
+#include "core/protocols/vpnProtocol.h"
+#include "core/utils/commonStructs.h"
 #include "core/utils/errorCodes.h"
 #include "core/utils/routeModes.h"
-#include "core/utils/commonStructs.h"
-#include "core/protocols/vpnProtocol.h"
-#include "core/controllers/serversController.h"
 
 class PanelSessionController;
 struct PanelReply;
@@ -21,6 +21,7 @@ public:
     Q_PROPERTY(bool isConnected READ isConnected NOTIFY connectionStateChanged)
     Q_PROPERTY(bool isConnectionInProgress READ isConnectionInProgress NOTIFY connectionStateChanged)
     Q_PROPERTY(QString connectionStateText READ connectionStateText NOTIFY connectionStateChanged)
+    Q_PROPERTY(QString connectionErrorDetails READ connectionErrorDetails NOTIFY connectionErrorDetailsChanged)
 
     explicit ConnectionUiController(ConnectionController *connectionController, ServersController *serversController,
                                     PanelSessionController *panelSessionController, QObject *parent = nullptr);
@@ -30,6 +31,7 @@ public:
     bool isConnected() const;
     bool isConnectionInProgress() const;
     QString connectionStateText() const;
+    QString connectionErrorDetails() const;
 
 public slots:
     void toggleConnection();
@@ -46,6 +48,7 @@ public slots:
 
 signals:
     void connectionStateChanged();
+    void connectionErrorDetailsChanged();
 
     void connectionErrorOccurred(ErrorCode errorCode);
 
@@ -62,13 +65,14 @@ private:
     void openServerConnection(const QString &serverId);
     void notifyPanelRefusal(const PanelReply &reply);
 
-    ConnectionController* m_connectionController;
-    ServersController* m_serversController;
+    ConnectionController *m_connectionController;
+    ServersController *m_serversController;
     PanelSessionController *m_panelSessionController;
 
     bool m_isConnected = false;
     bool m_isConnectionInProgress = false;
     QString m_connectionStateText = tr("Connect");
+    QString m_connectionErrorDetails;
 
     Vpn::ConnectionState m_state;
 };

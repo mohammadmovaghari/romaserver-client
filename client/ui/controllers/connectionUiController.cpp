@@ -15,6 +15,10 @@
 #include "core/models/containerConfig.h"
 #include "core/utils/containerEnum.h"
 
+#ifdef Q_OS_ANDROID
+    #include "platforms/android/android_controller.h"
+#endif
+
 ConnectionUiController::ConnectionUiController(ConnectionController *connectionController,
                                                ServersController *serversController,
                                                PanelSessionController *panelSessionController, QObject *parent)
@@ -28,11 +32,20 @@ ConnectionUiController::ConnectionUiController(ConnectionController *connectionC
         notifyPanelRefusal(reply);
     });
 
-    connect(m_connectionController, &ConnectionController::connectionStateChanged, this, &ConnectionUiController::onConnectionStateChanged);
+    connect(m_connectionController, &ConnectionController::connectionStateChanged, this,
+            &ConnectionUiController::onConnectionStateChanged);
 
-    connect(this, &ConnectionUiController::connectButtonClicked, this, &ConnectionUiController::toggleConnection, Qt::QueuedConnection);
+    connect(this, &ConnectionUiController::connectButtonClicked, this, &ConnectionUiController::toggleConnection,
+            Qt::QueuedConnection);
 
     m_state = Vpn::ConnectionState::Disconnected;
+
+#ifdef Q_OS_ANDROID
+    connect(AndroidController::instance(), &AndroidController::serviceErrorDetails, this, [this](const QString &details) {
+        m_connectionErrorDetails = details;
+        emit connectionErrorDetailsChanged();
+    });
+#endif
 }
 
 void ConnectionUiController::openConnection()
@@ -96,6 +109,10 @@ void ConnectionUiController::onConnectionStateChanged(Vpn::ConnectionState state
         break;
     }
     case Vpn::ConnectionState::Connecting: {
+        if (!m_connectionErrorDetails.isEmpty()) {
+            m_connectionErrorDetails.clear();
+            emit connectionErrorDetailsChanged();
+        }
         m_isConnectionInProgress = true;
         break;
     }
@@ -199,6 +216,11 @@ void ConnectionUiController::notifyConnectionBlocked(ErrorCode errorCode)
     }
 
     emit connectionErrorOccurred(errorCode);
+}
+
+QString ConnectionUiController::connectionErrorDetails() const
+{
+    return m_connectionErrorDetails;
 }
 
 bool ConnectionUiController::isConnectionInProgress() const

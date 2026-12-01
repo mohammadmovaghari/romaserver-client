@@ -114,7 +114,9 @@ PageType {
                 Layout.topMargin: 16
                 visible: root.hasConnectionFailed && !root.isConnecting
                 variant: NotificationType.Error
-                text: qsTr("Could not connect. Try another service.")
+                text: ConnectionController.connectionErrorDetails !== ""
+                      ? qsTr("Could not connect. Try another service.") + "\n" + ConnectionController.connectionErrorDetails
+                      : qsTr("Could not connect. Try another service.")
             }
 
             StatusBadgeType {

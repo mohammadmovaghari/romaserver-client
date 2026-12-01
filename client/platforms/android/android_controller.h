@@ -75,6 +75,7 @@ signals:
     void status(ConnectionState state);
     void serviceDisconnected();
     void serviceError();
+    void serviceErrorDetails(QString details);
     void vpnPermissionRejected();
     void notificationStateChanged();
     void vpnStateChanged(ConnectionState state);
@@ -111,6 +112,7 @@ private:
     static void onStatus(JNIEnv *env, jobject thiz, jint stateCode);
     static void onServiceDisconnected(JNIEnv *env, jobject thiz);
     static void onServiceError(JNIEnv *env, jobject thiz);
+    static void onServiceErrorDetails(JNIEnv *env, jobject thiz, jstring message);
     static void onVpnPermissionRejected(JNIEnv *env, jobject thiz);
     static void onNotificationStateChanged(JNIEnv *env, jobject thiz);
     static void onVpnStateChanged(JNIEnv *env, jobject thiz, jint stateCode);
