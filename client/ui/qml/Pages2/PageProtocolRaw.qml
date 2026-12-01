@@ -124,7 +124,7 @@ PageType {
                                 font.pixelSize: 16
                                 font.weight: Font.Normal
                                 font.letterSpacing: -0.4
-                                font.family: "PT Root UI VF"
+                                font.family: "Vazirmatn"
 
                                 text: rawConfig
 

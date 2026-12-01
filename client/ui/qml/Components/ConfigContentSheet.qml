@@ -78,7 +78,7 @@ SheetType {
 
                     font.pixelSize: 16
                     font.weight: 400
-                    font.family: "PT Root UI VF"
+                    font.family: "Vazirmatn"
                     font.letterSpacing: -0.4
 
                     text: root.contentText

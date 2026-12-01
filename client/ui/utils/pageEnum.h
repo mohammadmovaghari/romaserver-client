@@ -93,6 +93,13 @@ namespace PageLoader
         PageSettingsLanguage,
 
         PageUpdate,
+
+        PageLogin,
+        PageConnect,
+        PageServers,
+        PageSubscription,
+        PageMore,
+        PageDevices,
     };
     Q_ENUM_NS(PageEnum)
 

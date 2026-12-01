@@ -128,6 +128,9 @@ Popup {
     }
 
     contentItem: Item {
+        LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+        LayoutMirroring.childrenInherit: true
+
         MouseArea {
             anchors.fill: parent
 

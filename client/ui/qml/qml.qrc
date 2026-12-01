@@ -30,6 +30,9 @@
         <file>Components/BenefitRow.qml</file>
         <file>Components/BenefitsPanel.qml</file>
         <file>Components/SubscriptionExpiredDrawer.qml</file>
+        <file>Components/SubscriptionSummaryCard.qml</file>
+        <file>Components/PanelDeviceListSheet.qml</file>
+        <file>Components/PanelFormat.js</file>
         <file>Components/TermsAndPrivacyText.qml</file>
         <file>Components/TransportProtoSelector.qml</file>
         <file>Components/AddSitePanel.qml</file>
@@ -110,6 +113,12 @@
         <file>Pages2/PageDeinstalling.qml</file>
         <file>Pages2/PageDevMenu.qml</file>
         <file>Pages2/PageHome.qml</file>
+        <file>Pages2/PageLogin.qml</file>
+        <file>Pages2/PageConnect.qml</file>
+        <file>Pages2/PageServers.qml</file>
+        <file>Pages2/PageSubscription.qml</file>
+        <file>Pages2/PageMore.qml</file>
+        <file>Pages2/PageDevices.qml</file>
         <file>Pages2/PageProtocolAwgSettings.qml</file>
         <file>Pages2/PageProtocolOpenVpnSettings.qml</file>
         <file>Pages2/PageProtocolRaw.qml</file>

@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
-        <file>../fonts/pt-root-ui_vf.ttf</file>
+        <file>../fonts/Vazirmatn-VF.ttf</file>
+        <file>../fonts/FiraCode-VF.ttf</file>
     </qresource>
     <qresource prefix="/images">
         <file>amneziaLogo.svg</file>
@@ -41,6 +42,16 @@
         <file>controls/help-circle.svg</file>
         <file>controls/history.svg</file>
         <file>controls/home.svg</file>
+        <file>controls/power.svg</file>
+        <file>controls/shield.svg</file>
+        <file>controls/log-out.svg</file>
+        <file>controls/lock.svg</file>
+        <file>controls/user.svg</file>
+        <file>controls/zap.svg</file>
+        <file>controls/activity.svg</file>
+        <file>controls/arrow-down-to-line.svg</file>
+        <file>controls/arrow-up-from-line.svg</file>
+        <file>controls/sliders.svg</file>
         <file>controls/infinity.svg</file>
         <file>controls/info.svg</file>
         <file>controls/mail.svg</file>

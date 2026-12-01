@@ -19,23 +19,62 @@ PageType {
     property bool isTabBarShown: true
     readonly property real tabBarHeight: tabBar.visible ? tabBar.height : 0
 
+    LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+    LayoutMirroring.childrenInherit: true
+
+    function openTab(index, page) {
+        root.isTabBarShown = true
+        tabBar.setCurrentIndex(index)
+        tabBarStackView.goToTabBarPage(page)
+    }
+
+    function openFirstPage() {
+        if (PanelController.isLoggedIn) {
+            root.openTab(0, PageEnum.PageConnect)
+        } else {
+            root.isTabBarShown = false
+            tabBarStackView.goToTabBarPage(PageEnum.PageLogin)
+        }
+    }
+
+    Connections {
+        target: PanelController
+
+        function onLoggedInChanged() {
+            root.openFirstPage()
+        }
+
+        function onRequestFailed(message) {
+            PageController.showErrorMessage(message)
+        }
+
+        function onSubscriptionBlocked(message) {
+            PageController.showErrorMessage(message)
+        }
+    }
+
+    Connections {
+        target: tabBarStackView.currentItem
+        ignoreUnknownSignals: true
+
+        function onServersRequested() {
+            root.openTab(1, PageEnum.PageServers)
+        }
+
+        function onSubscriptionRequested() {
+            root.openTab(2, PageEnum.PageSubscription)
+        }
+    }
+
     Connections {
         target: PageController
 
         function onGoToPageHome() {
-            if (PageController.isStartPageVisible()) {
-                root.isTabBarShown = false
-                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardStart)
-            } else {
-                root.isTabBarShown = true
-                tabBar.setCurrentIndex(0)
-                tabBarStackView.goToTabBarPage(PageEnum.PageHome)
-            }
+            root.openFirstPage()
         }
 
         function onGoToPageSettings() {
-            tabBar.setCurrentIndex(2)
-            tabBarStackView.goToTabBarPage(PageEnum.PageSettings)
+            root.openTab(3, PageEnum.PageMore)
         }
 
         function onGoToPageViewConfig() {
@@ -95,9 +134,9 @@ PageType {
             }
 
             var pageName = tabBarStackView.currentItem.objectName
-            if ((pageName === PageController.getPagePath(PageEnum.PageShare)) ||
-                    (pageName === PageController.getPagePath(PageEnum.PageSettings)) ||
-                    (pageName === PageController.getPagePath(PageEnum.PageSetupWizardConfigSource))) {
+            if ((pageName === PageController.getPagePath(PageEnum.PageServers)) ||
+                    (pageName === PageController.getPagePath(PageEnum.PageSubscription)) ||
+                    (pageName === PageController.getPagePath(PageEnum.PageMore))) {
                 PageController.goToPageHome()
             } else {
                 PageController.closePage()
@@ -278,17 +317,8 @@ PageType {
         }
 
         Component.onCompleted: {
-            var pagePath
-            if (PageController.isStartPageVisible()) {
-                root.isTabBarShown = false
-                pagePath = PageController.getPagePath(PageEnum.PageSetupWizardStart)
-            } else {
-                root.isTabBarShown = true
-                pagePath = PageController.getPagePath(PageEnum.PageHome)
-                ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-            }
-
-            tabBarStackView.push(pagePath, { "objectName" : pagePath })
+            root.openFirstPage()
+            PanelController.refresh()
         }
     }
 
@@ -311,62 +341,27 @@ PageType {
         enabled: !root.isControlsDisabled && !root.isTabBarDisabled
 
         TabBarButtonType {
-            id: homeTabButton
-
-            text: qsTr("Home")
-            icon.source: "qrc:/images/controls/home.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageHome)
-                ServersUiController.setProcessedServerId(ServersUiController.defaultServerId)
-            }
+            text: qsTr("Connect")
+            icon.source: "qrc:/images/controls/power.svg"
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageConnect)
         }
 
         TabBarButtonType {
-            id: shareTabButton
-
-            Connections {
-                target: ServersModel
-
-                function onModelReset() {
-                    if (!SettingsController.isOnTv()) {
-                        var hasServerWithWriteAccess = ServersUiController.hasServerWithWriteAccess()
-                        shareTabButton.visible = hasServerWithWriteAccess
-                    }
-                }
-            }
-
-            visible: !SettingsController.isOnTv() && ServersUiController.hasServerWithWriteAccess()
-
-            text: qsTr("Share")
-            icon.source: "qrc:/images/controls/share-2.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageShare)
-            }
+            text: qsTr("Servers")
+            icon.source: "qrc:/images/controls/globe-2.svg"
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageServers)
         }
 
         TabBarButtonType {
-            id: settingsTabButton
-
-            text: qsTr("Settings")
-            icon.source: "qrc:/images/controls/settings.svg"
-            showBadge: ServersUiController.hasServersFromGatewayApi && NewsModel.hasUnread && SettingsController.isNewsNotificationsEnabled()
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageSettings)
-            }
+            text: qsTr("Subscription")
+            icon.source: "qrc:/images/controls/shield.svg"
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageSubscription)
         }
 
         TabBarButtonType {
-            id: plusTabButton
-
-            text: qsTr("Add")
-            icon.source: "qrc:/images/controls/plus.svg"
-
-            onClicked: {
-                tabBarStackView.goToTabBarPage(PageEnum.PageSetupWizardConfigSource)
-            }
+            text: qsTr("More")
+            icon.source: "qrc:/images/controls/sliders.svg"
+            onClicked: tabBarStackView.goToTabBarPage(PageEnum.PageMore)
         }
     }
 }
