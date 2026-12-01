@@ -66,6 +66,8 @@ public:
     void toggleDevGatewayEnv(bool enabled);
     QByteArray readGatewayProxyUrls(const QString &cacheKey) const;
     void writeGatewayProxyUrls(const QString &cacheKey, const QByteArray &proxyUrlsEncrypted);
+    QByteArray panelData(const QString &key) const;
+    void setPanelData(const QString &key, const QByteArray &data);
 
     bool isKillSwitchEnabled() const;
     void setKillSwitchEnabled(bool enabled);

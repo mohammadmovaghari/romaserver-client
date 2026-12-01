@@ -2,8 +2,9 @@
 
 #include <QCoreApplication>
 #include <QDirIterator>
-#include <QTranslator>
+#include <QGuiApplication>
 #include <QTimer>
+#include <QTranslator>
 
 #include "core/utils/selfhosted/sshSession.h"
 #include "core/controllers/selfhosted/installController.h"
@@ -180,12 +181,24 @@ void CoreController::initCoreControllers()
     m_connectionController = new ConnectionController(m_serversRepository, m_appSettingsRepository, m_vpnConnection.get(), this);
     m_settingsController = new SettingsController(m_serversRepository, m_appSettingsRepository, this);
     m_localProxyController = new LocalProxyController(m_serversRepository, m_appSettingsRepository, m_subscriptionController, this);
+
+    m_panelApiClient = new PanelApiClient(m_appSettingsRepository, this);
+    m_panelAccountController = new PanelAccountController(m_panelApiClient, m_appSettingsRepository, this);
+    m_panelServersController = new PanelServersController(m_panelApiClient, m_importCoreController, m_serversRepository,
+                                                          m_appSettingsRepository, this);
+    m_panelSessionController =
+            new PanelSessionController(m_panelApiClient, m_panelAccountController, m_panelServersController, this);
 }
 
 void CoreController::initControllers()
 {
-    m_connectionUiController = new ConnectionUiController(m_connectionController, m_serversController, this);
+    m_connectionUiController =
+            new ConnectionUiController(m_connectionController, m_serversController, m_panelSessionController, this);
     setQmlContextProperty("ConnectionController", m_connectionUiController);
+
+    m_panelUiController =
+            new PanelUiController(m_panelAccountController, m_panelServersController, m_serversController, this);
+    setQmlContextProperty("PanelController", m_panelUiController);
 
     if (m_engine) {
         m_focusController = new FocusController(m_engine, this);
@@ -354,6 +367,8 @@ void CoreController::updateTranslator(const QLocale &locale)
             QCoreApplication::installTranslator(m_translator);
         }
     }
+
+    QGuiApplication::setLayoutDirection(locale.textDirection());
 
     if (m_engine) {
         m_engine->retranslate();

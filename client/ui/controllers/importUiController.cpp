@@ -6,6 +6,7 @@
 #include <QMutex>
 #include <QJsonDocument>
 
+#include "core/controllers/panel/panelAccountController.h"
 #include "systemController.h"
 
 #ifdef Q_OS_ANDROID
@@ -158,6 +159,12 @@ void ImportUiController::stopDecodingQr()
 
 bool ImportUiController::parseQrCodeChunk(const QString &code)
 {
+    if (PanelAccountController::isLoginQrPayload(code)) {
+        emit loginCodeScanned(code);
+        stopDecodingQr();
+        return true;
+    }
+
     auto parseResult = m_importController->parseQrCodeChunk(code);
     if (parseResult.success) {
         m_config = parseResult.importResult.config;

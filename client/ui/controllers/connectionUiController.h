@@ -10,6 +10,9 @@
 #include "core/protocols/vpnProtocol.h"
 #include "core/controllers/serversController.h"
 
+class PanelSessionController;
+struct PanelReply;
+
 class ConnectionUiController : public QObject
 {
     Q_OBJECT
@@ -19,9 +22,8 @@ public:
     Q_PROPERTY(bool isConnectionInProgress READ isConnectionInProgress NOTIFY connectionStateChanged)
     Q_PROPERTY(QString connectionStateText READ connectionStateText NOTIFY connectionStateChanged)
 
-    explicit ConnectionUiController(ConnectionController* connectionController,
-                                    ServersController* serversController,
-                                    QObject *parent = nullptr);
+    explicit ConnectionUiController(ConnectionController *connectionController, ServersController *serversController,
+                                    PanelSessionController *panelSessionController, QObject *parent = nullptr);
 
     ~ConnectionUiController() = default;
 
@@ -52,13 +54,17 @@ signals:
     void prepareConfig();
     void unsupportedConnectDrawerRequested();
     void noInstalledContainers();
+    void panelConnectionRefused(const QString &message, const QVariantList &activeSessions);
 
 private:
     Vpn::ConnectionState getCurrentConnectionState();
     void notifyConnectionBlocked(ErrorCode errorCode);
+    void openServerConnection(const QString &serverId);
+    void notifyPanelRefusal(const PanelReply &reply);
 
     ConnectionController* m_connectionController;
     ServersController* m_serversController;
+    PanelSessionController *m_panelSessionController;
 
     bool m_isConnected = false;
     bool m_isConnectionInProgress = false;

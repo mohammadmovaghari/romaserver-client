@@ -333,6 +333,16 @@ void SecureAppSettingsRepository::writeGatewayProxyUrls(const QString &cacheKey,
     setValue(QStringLiteral("Conf/proxyUrls/") + cacheKey, proxyUrlsEncrypted);
 }
 
+QByteArray SecureAppSettingsRepository::panelData(const QString &key) const
+{
+    return value(QStringLiteral("Panel/") + key).toByteArray();
+}
+
+void SecureAppSettingsRepository::setPanelData(const QString &key, const QByteArray &data)
+{
+    setValue(QStringLiteral("Panel/") + key, data);
+}
+
 bool SecureAppSettingsRepository::isKillSwitchEnabled() const
 {
     return value("Conf/killSwitchEnabled", true).toBool();

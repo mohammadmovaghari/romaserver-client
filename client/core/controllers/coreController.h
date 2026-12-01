@@ -59,10 +59,15 @@
 #ifdef Q_OS_WINDOWS
     #include "ui/models/protocols/ikev2ConfigModel.h"
 #endif
+#include "core/controllers/panel/panelAccountController.h"
+#include "core/controllers/panel/panelApiClient.h"
+#include "core/controllers/panel/panelServersController.h"
+#include "core/controllers/panel/panelSessionController.h"
+#include "ui/controllers/panelUiController.h"
 #include "ui/models/api/apiAccountInfoModel.h"
 #include "ui/models/api/apiBenefitsModel.h"
-#include "ui/models/api/apiCountryModel.h"
 #include "ui/models/api/apiCountryListModel.h"
+#include "ui/models/api/apiCountryModel.h"
 #include "ui/models/api/apiDevicesModel.h"
 #include "ui/models/api/apiServicesModel.h"
 #include "ui/models/api/apiSubscriptionPlansModel.h"
@@ -74,13 +79,13 @@
 #include "ui/models/protocols/xrayConfigModel.h"
 #include "ui/models/protocols/xrayConfigSnapshotsModel.h"
 #include "ui/models/protocolsModel.h"
-#include "ui/models/services/torConfigModel.h"
 #include "ui/models/serversModel.h"
+#include "ui/models/services/mtProxyConfigModel.h"
 #include "ui/models/services/sftpConfigModel.h"
 #include "ui/models/services/socks5ProxyConfigModel.h"
-#include "ui/models/services/mtProxyConfigModel.h"
-#include "ui/models/services/telemtConfigModel.h"
 #include "ui/models/services/tProxyConfigModel.h"
+#include "ui/models/services/telemtConfigModel.h"
+#include "ui/models/services/torConfigModel.h"
 
 #include "ui/models/ipSplitTunnelingModel.h"
 #include "ui/models/newsModel.h"
@@ -203,6 +208,11 @@ private:
     AllowedDnsController* m_allowedDnsController;
     ServicesCatalogController* m_servicesCatalogController;
     SubscriptionController* m_subscriptionController;
+    PanelApiClient *m_panelApiClient;
+    PanelAccountController *m_panelAccountController;
+    PanelServersController *m_panelServersController;
+    PanelSessionController *m_panelSessionController;
+    PanelUiController *m_panelUiController;
     StorePurchaseController* m_storePurchaseController;
     NewsController* m_newsController;
     UpdateController* m_updateController;
