@@ -6,6 +6,7 @@
 #include <QVariantMap>
 
 #include "core/controllers/panel/panelApiClient.h"
+#include "core/controllers/panel/panelServersController.h"
 
 class PanelAccountController;
 class PanelServersController;
@@ -23,6 +24,7 @@ class PanelUiController : public QObject
     Q_PROPERTY(QString selectedServiceId READ selectedServiceId NOTIFY selectedServiceChanged)
     Q_PROPERTY(QVariantMap support READ support NOTIFY appConfigChanged)
     Q_PROPERTY(QVariantMap maintenance READ maintenance NOTIFY appConfigChanged)
+    Q_PROPERTY(QString serversError READ serversError NOTIFY stateChanged)
     Q_PROPERTY(bool isOffline READ isOffline NOTIFY stateChanged)
     Q_PROPERTY(QString blockingState READ blockingState NOTIFY stateChanged)
     Q_PROPERTY(bool isUpdateAvailable READ isUpdateAvailable NOTIFY stateChanged)
@@ -46,6 +48,7 @@ public:
     QString selectedServiceId() const;
     QVariantMap support() const;
     QVariantMap maintenance() const;
+    QString serversError() const;
     bool isOffline() const;
     QString blockingState() const;
     bool isUpdateAvailable() const;
@@ -93,6 +96,7 @@ private:
     void handleLoginReply(const PanelReply &reply);
     void refreshAccountAndServers();
     void reportFailure(const PanelReply &reply);
+    void updateServersError(const PanelReply &reply, const PanelServersController::SyncReport &report);
     void setBusy(bool busy);
     QString messageFor(const PanelReply &reply) const;
 
@@ -106,6 +110,7 @@ private:
     int m_busyCount = 0;
     bool m_areServersLoaded = false;
     bool m_isOffline = false;
+    QString m_serversError;
     QString m_blockedByError;
 };
 

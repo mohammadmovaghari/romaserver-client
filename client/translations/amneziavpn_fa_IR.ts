@@ -1891,13 +1891,9 @@ Already installed containers were found on the server. All installed containers 
     </message>
     <message>
         <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="73"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="74"/>
         <source>Try again</source>
         <translation>تلاش دوباره</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="74"/>
-        <source>Refresh</source>
-        <translation>به‌روزرسانی</translation>
     </message>
     <message>
         <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="75"/>
@@ -1927,12 +1923,37 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PanelUiController</name>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="355"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="304"/>
+        <source>Could not load servers: the panel did not respond.</source>
+        <translation>بارگیری سرورها ممکن نبود: پنل پاسخ نداد.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="307"/>
+        <source>Could not load servers (code %1).</source>
+        <translation>بارگیری سرورها ممکن نبود (کد %1).</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="308"/>
+        <source>Could not load servers (code %1): %2</source>
+        <translation>بارگیری سرورها ممکن نبود (کد %1): %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="312"/>
+        <source>%1 of %2 services were rejected: %3.</source>
+        <translation>%1 از %2 سرویس رد شد: %3.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="317"/>
+        <source>The panel returned no services for your account.</source>
+        <translation>پنل برای حساب شما سرویسی برنگرداند.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="386"/>
         <source>Cannot reach the server. Check your internet connection and try again.</source>
         <translation>اتصال به سرور برقرار نشد. اینترنت خود را بررسی کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="360"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="391"/>
         <source>Something went wrong. Please try again.</source>
         <translation>مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</translation>
     </message>

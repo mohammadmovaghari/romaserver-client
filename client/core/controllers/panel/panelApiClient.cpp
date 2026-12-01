@@ -17,6 +17,13 @@
 namespace
 {
     constexpr int requestTimeoutMsecs = 10000;
+    constexpr int slowRequestTimeoutMsecs = 60000;
+
+    int timeoutFor(const QString &path)
+    {
+        const bool isSlow = path == QLatin1String("/servers") || path == QLatin1String("/sessions/start");
+        return isSlow ? slowRequestTimeoutMsecs : requestTimeoutMsecs;
+    }
 
     const QString sessionKey = QStringLiteral("session");
     const QString endpointsKey = QStringLiteral("endpoints");
@@ -161,7 +168,7 @@ void PanelApiClient::send(Request request)
     }
 
     QNetworkRequest networkRequest(QUrl(bases.at(m_endpointIndex % bases.size()) + request.path));
-    networkRequest.setTransferTimeout(requestTimeoutMsecs);
+    networkRequest.setTransferTimeout(timeoutFor(request.path));
     networkRequest.setHeader(QNetworkRequest::ContentTypeHeader, QByteArrayLiteral("application/json"));
     networkRequest.setRawHeader("Accept", "application/json");
     networkRequest.setRawHeader("Accept-Language", m_appSettingsRepository->getAppLanguage().bcp47Name().toUtf8());

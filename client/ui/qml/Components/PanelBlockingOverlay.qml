@@ -63,7 +63,7 @@ Rectangle {
             case "subscription_expired": return qsTr("Renew your subscription to continue.")
             case "traffic_exhausted": return qsTr("The connection was closed. Contact support for more traffic.")
             case "account_disabled": return qsTr("Access for this account has been closed.")
-            default: return qsTr("Refresh the list or contact support.")
+            default: return PanelController.serversError !== "" ? PanelController.serversError : qsTr("Refresh the list or contact support.")
             }
         }
 
@@ -71,7 +71,7 @@ Rectangle {
             switch (root.currentState) {
             case "update_required": return PanelController.updateUrl !== "" ? qsTr("Get the new version") : ""
             case "maintenance": return qsTr("Try again")
-            case "no_servers": return qsTr("Refresh")
+            case "no_servers": return qsTr("Try again")
             default: return root.supportUrl !== "" ? qsTr("Contact support") : ""
             }
         }

@@ -27,6 +27,7 @@ namespace
         constexpr QLatin1String config("config");
         constexpr QLatin1String configHash("config_hash");
         constexpr QLatin1String isDefault("is_default");
+        constexpr QLatin1String protocol("protocol");
         constexpr QLatin1String auth("auth");
         constexpr QLatin1String username("username");
         constexpr QLatin1String password("password");
@@ -74,16 +75,17 @@ PanelServersController::PanelServersController(PanelApiClient *apiClient, Import
 {
 }
 
-void PanelServersController::sync(const PanelApiClient::Callback &done)
+void PanelServersController::sync(const SyncCallback &done)
 {
     const QByteArray etag = cache().value(key::etag).toString().toUtf8();
     m_apiClient->get(
             QStringLiteral("/servers"), PanelApiClient::Access::Authorized,
             [this, done](const PanelReply &reply) {
+                SyncReport report;
                 if (reply.isSuccess()) {
-                    applyServers(reply.body.value(key::servers).toArray(), reply.etag);
+                    report = applyServers(reply.body.value(key::servers).toArray(), reply.etag);
                 }
-                done(reply);
+                done(reply, report);
             },
             etag);
 }
@@ -132,8 +134,9 @@ bool PanelServersController::isPanelServer(const QString &localServerId)
     return localServerId.startsWith(localServerIdPrefix);
 }
 
-void PanelServersController::applyServers(const QJsonArray &servers, const QByteArray &etag)
+PanelServersController::SyncReport PanelServersController::applyServers(const QJsonArray &servers, const QByteArray &etag)
 {
+    SyncReport report;
     const QJsonObject previousCache = cache();
     QJsonArray cachedServers;
     QSet<QString> keptIds;
@@ -151,6 +154,7 @@ void PanelServersController::applyServers(const QJsonArray &servers, const QByte
                     withInlineCredentials(service.take(key::config).toString(), service.take(key::auth).toObject());
             const QString id = localServerId(serviceId);
             const QString hash = configHash(config);
+            ++report.totalServices;
 
             const bool isUnchanged = hash == cachedConfigHash(previousCache, serviceId)
                     && m_serversRepository->serverJsonById(id).has_value();
@@ -158,6 +162,8 @@ void PanelServersController::applyServers(const QJsonArray &servers, const QByte
                 ImportController::ImportResult imported = m_importController->extractConfigFromData(config);
                 if (imported.errorCode != ErrorCode::NoError || imported.config.isEmpty()) {
                     qWarning() << "Panel service config rejected:" << serviceId << imported.errorCode;
+                    ++report.rejectedServices;
+                    report.rejectedProtocols.append(service.value(key::protocol).toString());
                     continue;
                 }
                 imported.config[configKey::description] = QStringLiteral("%1 · %2").arg(
@@ -197,9 +203,12 @@ void PanelServersController::applyServers(const QJsonArray &servers, const QByte
         m_serversRepository->setDefaultServer(preferredDefaultId);
     }
 
-    const QJsonObject newCache { { key::etag, QString::fromUtf8(etag) }, { key::servers, cachedServers } };
+    const bool areAllServicesRejected = report.totalServices > 0 && report.rejectedServices == report.totalServices;
+    const QJsonObject newCache { { key::etag, areAllServicesRejected ? QString() : QString::fromUtf8(etag) },
+                                 { key::servers, cachedServers } };
     m_appSettingsRepository->setPanelData(cacheKey, QJsonDocument(newCache).toJson(QJsonDocument::Compact));
     emit serversChanged();
+    return report;
 }
 
 QJsonObject PanelServersController::cache() const

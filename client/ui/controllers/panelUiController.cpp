@@ -115,6 +115,11 @@ QVariantMap PanelUiController::maintenance() const
     return m_accountController->cachedAppConfig().value(key::maintenance).toObject().toVariantMap();
 }
 
+QString PanelUiController::serversError() const
+{
+    return m_serversError;
+}
+
 bool PanelUiController::isOffline() const
 {
     return m_isOffline;
@@ -275,16 +280,42 @@ void PanelUiController::refreshAccountAndServers()
     });
 
     setBusy(true);
-    m_serversController->sync([this](const PanelReply &reply) {
+    m_serversController->sync([this](const PanelReply &reply, const PanelServersController::SyncReport &report) {
         setBusy(false);
-        if (!reply.isSuccess() && !reply.isNotModified()) {
+        const bool isFailure = !reply.isSuccess() && !reply.isNotModified();
+        if (isFailure) {
             reportFailure(reply);
-            return;
         }
-        m_areServersLoaded = true;
-        m_isOffline = false;
-        emit stateChanged();
+        if (!isFailure || reply.httpStatus != 401) {
+            m_areServersLoaded = true;
+            updateServersError(reply, report);
+            if (!isFailure) {
+                m_isOffline = false;
+            }
+            emit stateChanged();
+        }
     });
+}
+
+void PanelUiController::updateServersError(const PanelReply &reply, const PanelServersController::SyncReport &report)
+{
+    m_serversError.clear();
+    if (reply.networkError) {
+        m_serversError = tr("Could not load servers: the panel did not respond.");
+    } else if (!reply.isSuccess() && !reply.isNotModified()) {
+        m_serversError = reply.errorMessage.isEmpty()
+                ? tr("Could not load servers (code %1).").arg(reply.httpStatus)
+                : tr("Could not load servers (code %1): %2").arg(reply.httpStatus).arg(reply.errorMessage);
+    } else if (report.rejectedServices > 0 && m_serversController->servers().isEmpty()) {
+        QStringList protocols = report.rejectedProtocols;
+        protocols.removeDuplicates();
+        m_serversError = tr("%1 of %2 services were rejected: %3.")
+                                 .arg(report.rejectedServices)
+                                 .arg(report.totalServices)
+                                 .arg(protocols.join(QStringLiteral(", ")));
+    } else if (m_serversController->servers().isEmpty()) {
+        m_serversError = tr("The panel returned no services for your account.");
+    }
 }
 
 void PanelUiController::refreshDevices()

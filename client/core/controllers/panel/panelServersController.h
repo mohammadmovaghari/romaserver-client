@@ -4,6 +4,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QObject>
+#include <functional>
 #include <optional>
 
 #include "core/controllers/panel/panelApiClient.h"
@@ -22,11 +23,20 @@ public:
         QString serviceId;
     };
 
+    struct SyncReport
+    {
+        int totalServices = 0;
+        int rejectedServices = 0;
+        QStringList rejectedProtocols;
+    };
+
+    using SyncCallback = std::function<void(const PanelReply &reply, const SyncReport &report)>;
+
     explicit PanelServersController(PanelApiClient *apiClient, ImportController *importController,
                                     SecureServersRepository *serversRepository,
                                     SecureAppSettingsRepository *appSettingsRepository, QObject *parent = nullptr);
 
-    void sync(const PanelApiClient::Callback &done);
+    void sync(const SyncCallback &done);
     void removeAll();
 
     QJsonArray servers() const;
@@ -39,7 +49,7 @@ signals:
     void serversChanged();
 
 private:
-    void applyServers(const QJsonArray &servers, const QByteArray &etag);
+    SyncReport applyServers(const QJsonArray &servers, const QByteArray &etag);
     QJsonObject cache() const;
 
     PanelApiClient *m_apiClient;
