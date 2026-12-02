@@ -9,6 +9,7 @@ import Style 1.0
 import "./"
 import "../Controls2"
 import "../Controls2/TextTypes"
+import "../Components"
 import "../Config"
 
 PageType {
@@ -37,7 +38,20 @@ PageType {
         function onDeviceLimitReached(devices) {
             PageController.goToPage(PageEnum.PageDeviceLimit, true, { "devices": devices })
         }
+
+        function onLoginLinkReceived() {
+            root.loginWithReceivedLink()
+        }
     }
+
+    function loginWithReceivedLink() {
+        const link = PanelController.takeLoginLink()
+        if (link !== "") {
+            PanelController.loginWithCode(link)
+        }
+    }
+
+    Component.onCompleted: loginWithReceivedLink()
 
     Connections {
         target: ImportController
@@ -66,20 +80,9 @@ PageType {
             anchors.rightMargin: 16
             spacing: 0
 
-            Rectangle {
+            RomaLogo {
                 Layout.topMargin: PageController.safeAreaTopMargin + 56
-                implicitWidth: 56
-                implicitHeight: 56
-                radius: 16
-                color: AmneziaStyle.color.accentDefault
-
-                IconImage {
-                    anchors.centerIn: parent
-                    width: 30
-                    height: 30
-                    source: "qrc:/images/controls/shield.svg"
-                    color: AmneziaStyle.color.iconInverted
-                }
+                size: 64
             }
 
             H1TextType {

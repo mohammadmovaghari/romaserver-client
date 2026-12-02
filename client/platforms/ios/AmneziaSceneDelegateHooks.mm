@@ -14,6 +14,11 @@ static SceneOpenURLContexts g_originalSceneOpenURLContexts = nullptr;
 
 static void amnezia_handleURL(NSURL *url)
 {
+    if (url && [url.scheme isEqualToString:@"romavpn"]) {
+        IosController::Instance()->importConfigFromOutside(QString::fromNSString(url.absoluteString));
+        return;
+    }
+
     if (!url || !url.isFileURL) {
         return;
     }

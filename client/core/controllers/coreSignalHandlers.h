@@ -40,6 +40,7 @@ private:
     void initStrictKillSwitchHandler();
     void initAndroidSettingsHandler();
     void initAndroidConnectionHandler();
+    bool handleLoginLink(const QString &data);
     void initIosImportHandler();
     void initIosSettingsHandler();
     void initNotificationHandler();

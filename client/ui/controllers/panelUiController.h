@@ -75,6 +75,8 @@ public slots:
     void refreshRenewal();
     void submitRenewal(const QString &planId, bool useWallet, const QString &receiptLocation, const QString &description);
     void selectService(const QString &serviceId);
+    void receiveLoginLink(const QString &link);
+    QString takeLoginLink();
 
 signals:
     void loggedInChanged();
@@ -88,6 +90,7 @@ signals:
     void renewalChanged();
     void renewalSubmitted(const QString &status);
     void renewalFailed(const QString &message);
+    void loginLinkReceived();
 
     void loginFailed(const QString &message, const QString &code);
     void deviceLimitReached(const QVariantList &devices);
@@ -115,6 +118,7 @@ private:
     ServersController *m_appServersController;
 
     PendingLogin m_pendingLogin;
+    QString m_pendingLoginLink;
     QVariantMap m_account;
     QVariantList m_devices;
     int m_busyCount = 0;

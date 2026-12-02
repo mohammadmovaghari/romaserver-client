@@ -35,6 +35,10 @@
 - (BOOL)application:(UIApplication *)app
             openURL:(NSURL *)url
             options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options {
+    if ([url.scheme isEqualToString:@"romavpn"]) {
+        IosController::Instance()->importConfigFromOutside(QString::fromNSString(url.absoluteString));
+        return YES;
+    }
     if (url.fileURL) {
         QString filePath(url.path.UTF8String);
         if (filePath.isEmpty()) return NO;

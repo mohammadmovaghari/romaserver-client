@@ -2,6 +2,8 @@
 
 #include <QJsonArray>
 
+#include <utility>
+
 #include "core/controllers/panel/panelAccountController.h"
 #include "core/controllers/panel/panelServersController.h"
 #include "core/controllers/serversController.h"
@@ -207,6 +209,20 @@ void PanelUiController::loginWithCode(const QString &code)
 {
     m_pendingLogin = { {}, {}, code };
     startLogin({});
+}
+
+void PanelUiController::receiveLoginLink(const QString &link)
+{
+    if (isLoggedIn()) {
+        return;
+    }
+    m_pendingLoginLink = link;
+    emit loginLinkReceived();
+}
+
+QString PanelUiController::takeLoginLink()
+{
+    return std::exchange(m_pendingLoginLink, QString());
 }
 
 void PanelUiController::loginReplacingDevice(const QString &deviceId)
