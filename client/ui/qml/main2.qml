@@ -62,7 +62,7 @@ Window  {
         console.warn("Scene graph error:", error, message)
     }
 
-    title: "RomaServer"
+    title: "RomaVpn"
 
     Loader {
         active: Qt.platform.os === "android"

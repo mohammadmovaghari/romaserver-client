@@ -80,24 +80,13 @@ PageType {
                 Layout.topMargin: PageController.safeAreaTopMargin + 12
                 spacing: 10
 
-                Rectangle {
-                    implicitWidth: 34
-                    implicitHeight: 34
-                    radius: 10
-                    color: AmneziaStyle.color.accentDefault
-
-                    IconImage {
-                        anchors.centerIn: parent
-                        width: 20
-                        height: 20
-                        source: "qrc:/images/controls/shield.svg"
-                        color: AmneziaStyle.color.iconInverted
-                    }
+                RomaLogo {
+                    size: 34
                 }
 
                 H3TextType {
                     Layout.fillWidth: true
-                    text: "RomaServer"
+                    text: "RomaVpn"
                 }
             }
 

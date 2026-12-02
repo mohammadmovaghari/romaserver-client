@@ -680,8 +680,8 @@ Already installed containers were found on the server. All installed containers 
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="57"/>
         <location filename="../ui/utils/notificationHandler.cpp" line="64"/>
-        <source>RomaServer</source>
-        <translation>RomaServer</translation>
+        <source>RomaVpn</source>
+        <translation>RomaVpn</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="58"/>
@@ -695,8 +695,8 @@ Already installed containers were found on the server. All installed containers 
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="88"/>
-        <source>RomaServer notification</source>
-        <translation>اعلان RomaServer</translation>
+        <source>RomaVpn notification</source>
+        <translation>اعلان RomaVpn</translation>
     </message>
     <message>
         <location filename="../ui/utils/notificationHandler.cpp" line="89"/>
@@ -2306,8 +2306,8 @@ Already installed containers were found on the server. All installed containers 
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="98"/>
-        <source>RomaServer helper service error</source>
-        <translation>خطای سرویس کمکی RomaServer</translation>
+        <source>RomaVpn helper service error</source>
+        <translation>خطای سرویس کمکی RomaVpn</translation>
     </message>
     <message>
         <location filename="../core/utils/errorStrings.cpp" line="106"/>

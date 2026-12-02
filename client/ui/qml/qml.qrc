@@ -10,6 +10,7 @@
         <file>Components/PanelStateView.qml</file>
         <file>Components/UsageDonut.qml</file>
         <file>Components/TrafficStatCard.qml</file>
+        <file>Components/RomaLogo.qml</file>
         <file>Components/SupportContactList.qml</file>
         <file>Components/RenewalRequestCard.qml</file>
         <file>Components/PanelBlockingOverlay.qml</file>
