@@ -31,7 +31,6 @@ namespace
         constexpr QLatin1String subscriptionExpired("subscription_expired");
         constexpr QLatin1String trafficExhausted("traffic_exhausted");
         constexpr QLatin1String accountDisabled("account_disabled");
-        constexpr QLatin1String noServers("no_servers");
     }
 
     namespace errorCode
@@ -54,7 +53,6 @@ PanelUiController::PanelUiController(PanelAccountController *accountController, 
         m_serversController->removeAll();
         m_account.clear();
         m_devices.clear();
-        m_areServersLoaded = false;
         m_blockedByError.clear();
         emit accountChanged();
         emit devicesChanged();
@@ -149,9 +147,6 @@ QString PanelUiController::blockingState() const
     }
     if (!m_blockedByError.isEmpty()) {
         return m_blockedByError;
-    }
-    if (m_areServersLoaded && m_serversController->servers().isEmpty()) {
-        return state::noServers;
     }
     return {};
 }
@@ -287,7 +282,6 @@ void PanelUiController::refreshAccountAndServers()
             reportFailure(reply);
         }
         if (!isFailure || reply.httpStatus != 401) {
-            m_areServersLoaded = true;
             updateServersError(reply, report);
             if (!isFailure) {
                 m_isOffline = false;

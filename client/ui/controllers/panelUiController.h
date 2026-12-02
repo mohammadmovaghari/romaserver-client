@@ -108,7 +108,6 @@ private:
     QVariantMap m_account;
     QVariantList m_devices;
     int m_busyCount = 0;
-    bool m_areServersLoaded = false;
     bool m_isOffline = false;
     QString m_serversError;
     QString m_blockedByError;

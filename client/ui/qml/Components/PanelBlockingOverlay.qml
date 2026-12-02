@@ -52,7 +52,6 @@ Rectangle {
             case "subscription_expired": return qsTr("Your subscription has ended")
             case "traffic_exhausted": return qsTr("Your traffic is used up")
             case "account_disabled": return qsTr("Account disabled")
-            default: return qsTr("No servers available")
             }
         }
 
@@ -63,7 +62,6 @@ Rectangle {
             case "subscription_expired": return qsTr("Renew your subscription to continue.")
             case "traffic_exhausted": return qsTr("The connection was closed. Contact support for more traffic.")
             case "account_disabled": return qsTr("Access for this account has been closed.")
-            default: return PanelController.serversError !== "" ? PanelController.serversError : qsTr("Refresh the list or contact support.")
             }
         }
 
@@ -71,7 +69,6 @@ Rectangle {
             switch (root.currentState) {
             case "update_required": return PanelController.updateUrl !== "" ? qsTr("Get the new version") : ""
             case "maintenance": return qsTr("Try again")
-            case "no_servers": return qsTr("Try again")
             default: return root.supportUrl !== "" ? qsTr("Contact support") : ""
             }
         }
@@ -81,7 +78,6 @@ Rectangle {
             case "subscription_expired":
             case "traffic_exhausted": return qsTr("View account")
             case "account_disabled": return qsTr("Sign out")
-            case "no_servers": return root.supportUrl !== "" ? qsTr("Contact support") : ""
             default: return ""
             }
         }
@@ -90,7 +86,6 @@ Rectangle {
             switch (root.currentState) {
             case "update_required": Qt.openUrlExternally(PanelController.updateUrl); break
             case "maintenance":
-            case "no_servers": PanelController.refresh(); break
             default: Qt.openUrlExternally(root.supportUrl)
             }
         }

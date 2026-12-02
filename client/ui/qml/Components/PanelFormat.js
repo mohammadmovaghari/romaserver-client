@@ -62,3 +62,41 @@ function platformName(platform) {
     default: return platform || ""
     }
 }
+
+function formatRate(bytesPerSecond) {
+    const bits = (bytesPerSecond || 0) * 8
+    if (bits >= 1e9) {
+        return { value: (bits / 1e9).toFixed(1), unit: "Gb/s" }
+    }
+    if (bits >= 1e6) {
+        return { value: (bits / 1e6).toFixed(1), unit: "Mb/s" }
+    }
+    return { value: Math.round(bits / 1e3).toString(), unit: "Kb/s" }
+}
+
+function formatBytes(bytes) {
+    const value = bytes || 0
+    if (value >= bytesInGigabyte) {
+        return (value / bytesInGigabyte).toFixed(2) + " GB"
+    }
+    if (value >= 1048576) {
+        return (value / 1048576).toFixed(1) + " MB"
+    }
+    if (value >= 1024) {
+        return Math.round(value / 1024) + " KB"
+    }
+    return value + " B"
+}
+
+function formatDuration(milliseconds) {
+    const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000))
+    const pad = n => (n < 10 ? "0" : "") + n
+    return pad(Math.floor(totalSeconds / 3600)) + ":" + pad(Math.floor(totalSeconds % 3600 / 60)) + ":" + pad(totalSeconds % 60)
+}
+
+function handshakeAgeSeconds(epochSeconds, nowMilliseconds) {
+    if (!epochSeconds) {
+        return -1
+    }
+    return Math.max(0, Math.floor(nowMilliseconds / 1000 - epochSeconds))
+}

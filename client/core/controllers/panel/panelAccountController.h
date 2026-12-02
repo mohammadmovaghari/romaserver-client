@@ -33,6 +33,7 @@ public:
     void fetchAccount(const Callback &done);
     void fetchDevices(const Callback &done);
     void removeDevice(const QString &deviceId, const Callback &done);
+    void fetchPublicIp(const Callback &done);
 
     QJsonObject cachedAppConfig() const;
     UpdateState updateState() const;

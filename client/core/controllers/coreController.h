@@ -63,6 +63,7 @@
 #include "core/controllers/panel/panelApiClient.h"
 #include "core/controllers/panel/panelServersController.h"
 #include "core/controllers/panel/panelSessionController.h"
+#include "ui/controllers/connectionStatsUiController.h"
 #include "ui/controllers/panelUiController.h"
 #include "ui/models/api/apiAccountInfoModel.h"
 #include "ui/models/api/apiBenefitsModel.h"
@@ -213,6 +214,7 @@ private:
     PanelServersController *m_panelServersController;
     PanelSessionController *m_panelSessionController;
     PanelUiController *m_panelUiController;
+    ConnectionStatsUiController *m_connectionStatsUiController;
     StorePurchaseController* m_storePurchaseController;
     NewsController* m_newsController;
     UpdateController* m_updateController;

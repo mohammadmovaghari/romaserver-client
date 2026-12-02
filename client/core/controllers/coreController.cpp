@@ -200,6 +200,10 @@ void CoreController::initControllers()
             new PanelUiController(m_panelAccountController, m_panelServersController, m_serversController, this);
     setQmlContextProperty("PanelController", m_panelUiController);
 
+    m_connectionStatsUiController = new ConnectionStatsUiController(m_connectionController, m_panelAccountController,
+                                                                    m_appSettingsRepository, this);
+    setQmlContextProperty("ConnectionStats", m_connectionStatsUiController);
+
     if (m_engine) {
         m_focusController = new FocusController(m_engine, this);
     }

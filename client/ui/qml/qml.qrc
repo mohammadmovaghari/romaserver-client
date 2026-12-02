@@ -9,6 +9,7 @@
         <file>Components/PanelFormat.js</file>
         <file>Components/PanelStateView.qml</file>
         <file>Components/UsageDonut.qml</file>
+        <file>Components/TrafficStatCard.qml</file>
         <file>Components/PanelBlockingOverlay.qml</file>
         <file>Components/AddSitePanel.qml</file>
         <file>Config/GlobalConfig.qml</file>

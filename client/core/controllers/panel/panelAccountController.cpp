@@ -149,6 +149,11 @@ void PanelAccountController::removeDevice(const QString &deviceId, const Callbac
                      PanelApiClient::Access::Authorized, done);
 }
 
+void PanelAccountController::fetchPublicIp(const Callback &done)
+{
+    m_apiClient->get(QStringLiteral("/ip"), PanelApiClient::Access::Public, done);
+}
+
 QJsonObject PanelAccountController::cachedAppConfig() const
 {
     return QJsonDocument::fromJson(m_appSettingsRepository->panelData(appConfigKey)).object();

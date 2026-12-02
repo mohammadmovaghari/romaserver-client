@@ -141,40 +141,40 @@
 <context>
     <name>ConnectionUiController</name>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="88"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="101"/>
         <source>Connecting...</source>
         <translation>در حال ارتباط...</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="95"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="108"/>
         <source>Connected</source>
         <translation>متصل</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="104"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="121"/>
         <source>Reconnecting...</source>
         <translation>برقراری ارتباط دوباره...</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="109"/>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="125"/>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="131"/>
-        <location filename="../ui/controllers/connectionUiController.h" line="71"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="126"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="142"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="148"/>
+        <location filename="../ui/controllers/connectionUiController.h" line="74"/>
         <source>Connect</source>
         <translation>اتصال</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="114"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="131"/>
         <source>Disconnecting...</source>
         <translation>در حال قطع شدن...</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="119"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="136"/>
         <source>Preparing...</source>
         <translation>در حال آماده‌سازی...</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/connectionUiController.cpp" line="184"/>
+        <location filename="../ui/controllers/connectionUiController.cpp" line="201"/>
         <source>The server did not allow this connection. Please try again later.</source>
         <translation>سرور اجازهٔ این اتصال را نداد. لطفاً بعداً دوباره تلاش کنید.</translation>
     </message>
@@ -707,57 +707,125 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PageConnect</name>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="97"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="109"/>
         <source>The panel is unreachable. Saved configurations are used.</source>
         <translation>دسترسی به پنل ممکن نیست؛ از آخرین پیکربندی‌های ذخیره‌شده استفاده می‌شود.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="104"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="116"/>
         <source>Version %1 is available. %2</source>
         <translation>نسخهٔ %1 آماده است. %2</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="117"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="130"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="131"/>
         <source>Could not connect. Try another service.</source>
         <translation>اتصال برقرار نشد. سرویس دیگری را امتحان کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="126"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="140"/>
         <source>Connected · protected</source>
         <translation>متصل · محافظت فعال</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="127"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="141"/>
         <source>Connecting…</source>
         <translation>در حال اتصال…</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="127"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="141"/>
         <source>Not connected</source>
         <translation>قطع</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="135"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="149"/>
         <source>Getting permission from the panel</source>
         <translation>در حال گرفتن اجازهٔ اتصال از پنل</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="150"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="172"/>
         <source>Cancel</source>
         <translation>لغو</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="168"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="180"/>
+        <source>Your IP</source>
+        <translation>IP شما</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="187"/>
+        <source>Loading…</source>
+        <translation>در حال دریافت…</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="187"/>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="195"/>
+        <source>Last handshake</source>
+        <translation>آخرین handshake</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="202"/>
+        <source>Never</source>
+        <translation>هرگز</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="203"/>
+        <source>%n second(s) ago</source>
+        <translation>
+            <numerusform>%n ثانیه پیش</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="204"/>
+        <source>%n minute(s) ago</source>
+        <translation>
+            <numerusform>%n دقیقه پیش</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="205"/>
+        <source>%n hour(s) ago</source>
+        <translation>
+            <numerusform>%n ساعت پیش</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="234"/>
         <source>Loading your servers…</source>
         <translation>در حال دریافت سرورهای شما…</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="168"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="226"/>
         <source>No servers are available on your subscription yet</source>
         <translation>هنوز سروری برای اشتراک شما فعال نیست</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageConnect.qml" line="188"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="242"/>
+        <source>Try again</source>
+        <translation>تلاش دوباره</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="256"/>
+        <source>Download</source>
+        <translation>دانلود</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="259"/>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="269"/>
+        <source>Total: %1</source>
+        <translation>مجموع: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="266"/>
+        <source>Upload</source>
+        <translation>آپلود</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageConnect.qml" line="290"/>
         <source>Connection limit reached</source>
         <translation>سقف اتصال هم‌زمان پر شده است</translation>
     </message>
@@ -1855,59 +1923,47 @@ Already installed containers were found on the server. All installed containers 
         <translation>حساب غیرفعال است</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="55"/>
-        <source>No servers available</source>
-        <translation>سروری برای شما فعال نیست</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="61"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="60"/>
         <source>This version is no longer supported.</source>
         <translation>این نسخه دیگر پشتیبانی نمی‌شود.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="63"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="62"/>
         <source>Renew your subscription to continue.</source>
         <translation>برای ادامه اشتراک را تمدید کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="64"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="63"/>
         <source>The connection was closed. Contact support for more traffic.</source>
         <translation>اتصال قطع شد. برای حجم تازه با پشتیبانی تماس بگیرید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="65"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="64"/>
         <source>Access for this account has been closed.</source>
         <translation>دسترسی این حساب بسته شده است.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="66"/>
-        <source>Refresh the list or contact support.</source>
-        <translation>لیست را به‌روز کنید یا با پشتیبانی تماس بگیرید.</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="72"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="70"/>
         <source>Get the new version</source>
         <translation>دریافت نسخهٔ جدید</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="73"/>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="74"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="71"/>
         <source>Try again</source>
         <translation>تلاش دوباره</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="75"/>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="84"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="72"/>
         <source>Contact support</source>
         <translation>تماس با پشتیبانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="82"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="79"/>
         <source>View account</source>
         <translation>مشاهدهٔ حساب</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="83"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="80"/>
         <source>Sign out</source>
         <translation>خروج از حساب</translation>
     </message>
@@ -1923,37 +1979,37 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PanelUiController</name>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="304"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="298"/>
         <source>Could not load servers: the panel did not respond.</source>
         <translation>بارگیری سرورها ممکن نبود: پنل پاسخ نداد.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="307"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="301"/>
         <source>Could not load servers (code %1).</source>
         <translation>بارگیری سرورها ممکن نبود (کد %1).</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="308"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="302"/>
         <source>Could not load servers (code %1): %2</source>
         <translation>بارگیری سرورها ممکن نبود (کد %1): %2</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="312"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="306"/>
         <source>%1 of %2 services were rejected: %3.</source>
         <translation>%1 از %2 سرویس رد شد: %3.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="317"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="311"/>
         <source>The panel returned no services for your account.</source>
         <translation>پنل برای حساب شما سرویسی برنگرداند.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="386"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="380"/>
         <source>Cannot reach the server. Check your internet connection and try again.</source>
         <translation>اتصال به سرور برقرار نشد. اینترنت خود را بررسی کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="391"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="385"/>
         <source>Something went wrong. Please try again.</source>
         <translation>مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</translation>
     </message>

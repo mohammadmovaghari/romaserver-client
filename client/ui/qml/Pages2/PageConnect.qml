@@ -21,6 +21,18 @@ PageType {
     readonly property bool isConnecting: ConnectionController.isConnectionInProgress && !ConnectionController.isConnected
 
     property bool hasConnectionFailed: false
+    property real nowMs: Date.now()
+
+    readonly property bool isConnected: ConnectionController.isConnected
+    readonly property int handshakeAge: PanelFormat.handshakeAgeSeconds(ConnectionStats.lastHandshakeEpochSec, root.nowMs)
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.isConnected
+        triggeredOnStart: true
+        onTriggered: root.nowMs = Date.now()
+    }
 
     onIsConnectingChanged: {
         if (root.isConnecting) {
@@ -137,6 +149,14 @@ PageType {
                 text: qsTr("Getting permission from the panel")
             }
 
+            H1TextType {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 4
+                visible: root.isConnected && ConnectionStats.connectedSinceMs > 0
+                font.family: "Fira Code"
+                text: PanelFormat.formatDuration(root.nowMs - ConnectionStats.connectedSinceMs)
+            }
+
             ConnectButton {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 28
@@ -155,6 +175,39 @@ PageType {
 
             ListItemType {
                 Layout.fillWidth: true
+                visible: root.isConnected
+                interactive: false
+                text: qsTr("Your IP")
+                icon.source: "qrc:/images/controls/globe-2.svg"
+
+                CaptionTextType {
+                    font.family: "Fira Code"
+                    color: ConnectionStats.ipState === "ready" ? AmneziaStyle.color.textPrimary : AmneziaStyle.color.textTertiary
+                    text: ConnectionStats.ipState === "ready" ? ConnectionStats.publicIp
+                          : ConnectionStats.ipState === "loading" ? qsTr("Loading…") : qsTr("Unknown")
+                }
+            }
+
+            ListItemType {
+                Layout.fillWidth: true
+                visible: root.isConnected && ConnectionStats.isHandshakeSupported
+                interactive: false
+                text: qsTr("Last handshake")
+                icon.source: "qrc:/images/controls/activity.svg"
+
+                CaptionTextType {
+                    readonly property bool isStale: root.handshakeAge < 0 || root.handshakeAge > 180
+
+                    color: isStale ? AmneziaStyle.color.statusDestructive : AmneziaStyle.color.statusSuccess
+                    text: root.handshakeAge < 0 ? qsTr("Never")
+                          : root.handshakeAge < 60 ? qsTr("%n second(s) ago", "", root.handshakeAge)
+                          : root.handshakeAge < 3600 ? qsTr("%n minute(s) ago", "", Math.floor(root.handshakeAge / 60))
+                          : qsTr("%n hour(s) ago", "", Math.floor(root.handshakeAge / 3600))
+                }
+            }
+
+            ListItemType {
+                Layout.fillWidth: true
                 visible: root.selection !== null
                 showSeparator: false
                 text: root.selection ? root.selection.server.name : ""
@@ -164,10 +217,57 @@ PageType {
                 onClicked: root.serversRequested()
             }
 
-            EmptyStateType {
+            NotificationType {
                 Layout.fillWidth: true
-                visible: root.selection === null
-                title: PanelController.isBusy ? qsTr("Loading your servers…") : qsTr("No servers are available on your subscription yet")
+                Layout.topMargin: 8
+                visible: root.selection === null && !PanelController.isBusy
+                variant: PanelController.serversError !== "" ? NotificationType.Error : NotificationType.Info
+                text: PanelController.serversError !== "" ? PanelController.serversError
+                                                           : qsTr("No servers are available on your subscription yet")
+            }
+
+            CaptionTextType {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 8
+                visible: root.selection === null && PanelController.isBusy
+                color: AmneziaStyle.color.textTertiary
+                text: qsTr("Loading your servers…")
+            }
+
+            ButtonType {
+                Layout.fillWidth: true
+                Layout.topMargin: 12
+                visible: root.selection === null && !PanelController.isBusy
+                variant: ButtonType.Secondary
+                text: qsTr("Try again")
+                onClicked: PanelController.refresh()
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: 12
+                visible: root.isConnected
+                spacing: 12
+
+                TrafficStatCard {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    iconSource: "qrc:/images/controls/arrow-down-to-line.svg"
+                    caption: qsTr("Download")
+                    valueText: PanelFormat.formatRate(ConnectionStats.downloadSpeed).value
+                    unitText: PanelFormat.formatRate(ConnectionStats.downloadSpeed).unit
+                    detailText: qsTr("Total: %1").arg(PanelFormat.formatBytes(ConnectionStats.sessionDownloaded))
+                }
+
+                TrafficStatCard {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    iconSource: "qrc:/images/controls/arrow-up-from-line.svg"
+                    caption: qsTr("Upload")
+                    valueText: PanelFormat.formatRate(ConnectionStats.uploadSpeed).value
+                    unitText: PanelFormat.formatRate(ConnectionStats.uploadSpeed).unit
+                    detailText: qsTr("Total: %1").arg(PanelFormat.formatBytes(ConnectionStats.sessionUploaded))
+                }
             }
 
             SubscriptionSummaryCard {

@@ -126,8 +126,9 @@ class AmneziaActivity : QtActivity() {
                     }
 
                     ServiceEvent.STATISTICS_UPDATE -> {
-                        msg.data?.getStatistics()?.let { (rxBytes, txBytes) ->
-                            QtAndroidController.onStatisticsUpdate(rxBytes, txBytes)
+                        msg.data?.getStatistics()?.let { statistics ->
+                            QtAndroidController.onStatisticsUpdate(statistics.rxBytes, statistics.txBytes)
+                            QtAndroidController.onHandshakeUpdate(statistics.lastHandshakeSec)
                         }
                     }
 
