@@ -180,7 +180,7 @@ void PanelAccountController::removeDevice(const QString &deviceId, const Callbac
 
 void PanelAccountController::fetchPublicIp(const Callback &done)
 {
-    m_apiClient->get(QStringLiteral("/ip"), PanelApiClient::Access::Public, done);
+    m_apiClient->getOnFreshConnection(QStringLiteral("/ip"), PanelApiClient::Access::Public, done);
 }
 
 void PanelAccountController::fetchRenewal(const Callback &done)

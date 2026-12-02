@@ -18,6 +18,7 @@ namespace
     constexpr int idleResetMsecs = 3000;
     constexpr int ipRetryDelayMsecs = 2000;
     constexpr int ipAttempts = 3;
+    constexpr int ipRecheckDelayMsecs = 6000;
 
     namespace ipStateName
     {
@@ -179,16 +180,18 @@ bool ConnectionStatsUiController::isTunnelBypassed() const
             || m_appSettingsRepository->isAppsSplitTunnelingEnabled();
 }
 
-void ConnectionStatsUiController::fetchPublicIp(int attemptsLeft)
+void ConnectionStatsUiController::fetchPublicIp(int attemptsLeft, bool isRecheck)
 {
     if (isTunnelBypassed()) {
         setIp(ipStateName::unknown, {});
         return;
     }
 
-    setIp(ipStateName::loading, {});
+    if (!isRecheck) {
+        setIp(ipStateName::loading, {});
+    }
     const quint64 session = m_session;
-    m_accountController->fetchPublicIp([this, session, attemptsLeft](const PanelReply &reply) {
+    m_accountController->fetchPublicIp([this, session, attemptsLeft, isRecheck](const PanelReply &reply) {
         if (session != m_session) {
             return;
         }
@@ -196,6 +199,17 @@ void ConnectionStatsUiController::fetchPublicIp(int attemptsLeft)
         const QString ip = reply.body.value(ipKey).toString();
         if (reply.isSuccess() && !QHostAddress(ip).isNull()) {
             setIp(ipStateName::ready, ip);
+            if (!isRecheck) {
+                QTimer::singleShot(ipRecheckDelayMsecs, this, [this, session]() {
+                    if (session == m_session) {
+                        fetchPublicIp(1, true);
+                    }
+                });
+            }
+            return;
+        }
+
+        if (isRecheck) {
             return;
         }
 

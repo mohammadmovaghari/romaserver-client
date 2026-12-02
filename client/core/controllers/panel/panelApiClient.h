@@ -53,6 +53,7 @@ public:
     explicit PanelApiClient(SecureAppSettingsRepository *appSettingsRepository, QObject *parent = nullptr);
 
     void get(const QString &path, Access access, const Callback &done, const QByteArray &ifNoneMatch = {});
+    void getOnFreshConnection(const QString &path, Access access, const Callback &done);
     void post(const QString &path, const QJsonObject &body, Access access, const Callback &done);
     void postForm(const QString &path, const QMap<QString, QString> &fields, const PanelFilePart &file, Access access,
                   const Callback &done);
@@ -79,6 +80,7 @@ private:
         Callback done;
         int endpointAttempts = 0;
         bool refreshed = false;
+        bool freshConnection = false;
         bool isForm = false;
         QMap<QString, QString> formFields;
         PanelFilePart formFile;

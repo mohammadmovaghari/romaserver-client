@@ -50,7 +50,7 @@ private:
     void onBytesChanged(quint64 receivedBytes, quint64 sentBytes);
     void onHandshakeUpdated(qint64 epochSec);
     void resetSession();
-    void fetchPublicIp(int attemptsLeft);
+    void fetchPublicIp(int attemptsLeft, bool isRecheck = false);
     void setIp(const QString &state, const QString &ip);
     bool isTunnelBypassed() const;
 

@@ -91,6 +91,13 @@ void PanelApiClient::get(const QString &path, Access access, const Callback &don
     send({ "GET", path, {}, access, ifNoneMatch, done });
 }
 
+void PanelApiClient::getOnFreshConnection(const QString &path, Access access, const Callback &done)
+{
+    Request request { "GET", path, {}, access, {}, done };
+    request.freshConnection = true;
+    send(request);
+}
+
 void PanelApiClient::post(const QString &path, const QJsonObject &body, Access access, const Callback &done)
 {
     send({ "POST", path, body, access, {}, done });
@@ -191,6 +198,14 @@ void PanelApiClient::send(Request request)
     }
     if (!request.ifNoneMatch.isEmpty()) {
         networkRequest.setRawHeader("If-None-Match", request.ifNoneMatch);
+    }
+    if (request.freshConnection) {
+        // A socket opened before the tunnel came up keeps using the physical network
+        m_network->clearConnectionCache();
+        networkRequest.setRawHeader("Connection", "close");
+        networkRequest.setAttribute(QNetworkRequest::Http2AllowedAttribute, false);
+        networkRequest.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
+        networkRequest.setAttribute(QNetworkRequest::CacheSaveControlAttribute, false);
     }
 
     QNetworkReply *networkReply = nullptr;
