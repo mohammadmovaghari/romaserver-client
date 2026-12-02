@@ -34,6 +34,9 @@ public:
     void fetchDevices(const Callback &done);
     void removeDevice(const QString &deviceId, const Callback &done);
     void fetchPublicIp(const Callback &done);
+    void fetchRenewal(const Callback &done);
+    void submitRenewal(const QString &planId, bool useWallet, const QString &receiptLocation,
+                       const QString &description, const Callback &done);
 
     QJsonObject cachedAppConfig() const;
     UpdateState updateState() const;

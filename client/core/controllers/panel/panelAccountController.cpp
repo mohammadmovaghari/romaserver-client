@@ -1,5 +1,6 @@
 #include "panelAccountController.h"
 
+#include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QSysInfo>
@@ -34,6 +35,34 @@ namespace
         constexpr QLatin1String update("update");
         constexpr QLatin1String maintenance("maintenance");
         constexpr QLatin1String enabled("enabled");
+    }
+
+    constexpr qint64 maxReceiptBytes = 5 * 1024 * 1024;
+    constexpr int maxDescriptionLength = 500;
+
+    bool sniffImage(const QByteArray &data, QByteArray &mimeType, QString &extension)
+    {
+        if (data.startsWith("\xFF\xD8\xFF")) {
+            mimeType = "image/jpeg";
+            extension = QStringLiteral("jpg");
+        } else if (data.startsWith("\x89PNG\r\n\x1a\n")) {
+            mimeType = "image/png";
+            extension = QStringLiteral("png");
+        } else if (data.size() > 12 && data.startsWith("RIFF") && data.mid(8, 4) == "WEBP") {
+            mimeType = "image/webp";
+            extension = QStringLiteral("webp");
+        } else {
+            return false;
+        }
+        return true;
+    }
+
+    PanelReply localError(const QString &code)
+    {
+        PanelReply reply;
+        reply.httpStatus = 400;
+        reply.errorCode = code;
+        return reply;
     }
 
     QString platformName()
@@ -152,6 +181,47 @@ void PanelAccountController::removeDevice(const QString &deviceId, const Callbac
 void PanelAccountController::fetchPublicIp(const Callback &done)
 {
     m_apiClient->get(QStringLiteral("/ip"), PanelApiClient::Access::Public, done);
+}
+
+void PanelAccountController::fetchRenewal(const Callback &done)
+{
+    m_apiClient->get(QStringLiteral("/renewal"), PanelApiClient::Access::Authorized, done);
+}
+
+void PanelAccountController::submitRenewal(const QString &planId, bool useWallet, const QString &receiptLocation,
+                                           const QString &description, const Callback &done)
+{
+    QMap<QString, QString> fields { { QStringLiteral("plan_id"), planId },
+                                    { QStringLiteral("use_wallet"),
+                                      useWallet ? QStringLiteral("true") : QStringLiteral("false") } };
+    if (!description.trimmed().isEmpty()) {
+        fields.insert(QStringLiteral("description"), description.trimmed().left(maxDescriptionLength));
+    }
+
+    PanelFilePart receipt;
+    if (!receiptLocation.isEmpty()) {
+        const QUrl url(receiptLocation);
+        QFile file(url.isLocalFile() ? url.toLocalFile() : receiptLocation);
+        if (!file.open(QIODevice::ReadOnly)) {
+            done(localError(QStringLiteral("receipt_unreadable")));
+            return;
+        }
+        if (file.size() > maxReceiptBytes) {
+            done(localError(QStringLiteral("receipt_too_large")));
+            return;
+        }
+
+        const QByteArray data = file.readAll();
+        QByteArray mimeType;
+        QString extension;
+        if (!sniffImage(data, mimeType, extension)) {
+            done(localError(QStringLiteral("receipt_invalid")));
+            return;
+        }
+        receipt = { QStringLiteral("receipt"), QStringLiteral("receipt.") + extension, mimeType, data };
+    }
+
+    m_apiClient->postForm(QStringLiteral("/renewal"), fields, receipt, PanelApiClient::Access::Authorized, done);
 }
 
 QJsonObject PanelAccountController::cachedAppConfig() const

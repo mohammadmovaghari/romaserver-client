@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
+import PageEnum 1.0
 import Style 1.0
 
 Rectangle {
@@ -9,9 +10,15 @@ Rectangle {
     property string dismissedState
 
     readonly property string currentState: PanelController.blockingState
+    readonly property bool isRenewable: root.currentState === "subscription_expired" || root.currentState === "traffic_exhausted"
     readonly property string supportUrl: PanelController.support.telegram || PanelController.support.website || ""
 
     signal accountRequested()
+
+    function openPage(page) {
+        root.dismissedState = root.currentState
+        PageController.goToPage(page)
+    }
 
     visible: currentState !== "" && currentState !== dismissedState
     color: AmneziaStyle.color.bgBase
@@ -69,6 +76,8 @@ Rectangle {
             switch (root.currentState) {
             case "update_required": return PanelController.updateUrl !== "" ? qsTr("Get the new version") : ""
             case "maintenance": return qsTr("Try again")
+            case "subscription_expired":
+            case "traffic_exhausted": return qsTr("Renew subscription")
             default: return root.supportUrl !== "" ? qsTr("Contact support") : ""
             }
         }
@@ -82,10 +91,14 @@ Rectangle {
             }
         }
 
+        tertiaryText: root.isRenewable ? qsTr("Contact support") : ""
+
         onPrimaryClicked: {
             switch (root.currentState) {
             case "update_required": Qt.openUrlExternally(PanelController.updateUrl); break
-            case "maintenance":
+            case "maintenance": PanelController.refresh(); break
+            case "subscription_expired":
+            case "traffic_exhausted": root.openPage(PageEnum.PageRenewal); break
             default: Qt.openUrlExternally(root.supportUrl)
             }
         }
@@ -98,8 +111,9 @@ Rectangle {
                 root.accountRequested()
                 break
             case "account_disabled": PanelController.logout(); break
-            default: Qt.openUrlExternally(root.supportUrl)
             }
         }
+
+        onTertiaryClicked: root.openPage(PageEnum.PageSupport)
     }
 }

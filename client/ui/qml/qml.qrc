@@ -11,6 +11,7 @@
         <file>Components/UsageDonut.qml</file>
         <file>Components/TrafficStatCard.qml</file>
         <file>Components/SupportContactList.qml</file>
+        <file>Components/RenewalRequestCard.qml</file>
         <file>Components/PanelBlockingOverlay.qml</file>
         <file>Components/AddSitePanel.qml</file>
         <file>Config/GlobalConfig.qml</file>
@@ -95,6 +96,7 @@
         <file>Pages2/PageDevices.qml</file>
         <file>Pages2/PageDeviceLimit.qml</file>
         <file>Pages2/PageSupport.qml</file>
+        <file>Pages2/PageRenewal.qml</file>
 
         <file>Controls2/MinMaxRowType.qml</file>
         <file>Controls2/NavigationBarType.qml</file>

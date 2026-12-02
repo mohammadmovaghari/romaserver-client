@@ -21,7 +21,6 @@ PageType {
     readonly property var traffic: root.account.traffic || ({})
     readonly property bool isUnlimitedTraffic: !root.traffic.limit_bytes
     readonly property int daysLeft: PanelFormat.daysLeft(root.account.expires_at)
-    readonly property string supportUrl: PanelController.support.telegram || PanelController.support.website || ""
 
     FlickableType {
         anchors.top: parent.top
@@ -140,9 +139,18 @@ PageType {
                 }
             }
 
-            ListItemType {
+            ButtonType {
                 Layout.fillWidth: true
                 Layout.topMargin: 12
+                Layout.leftMargin: 16
+                Layout.rightMargin: 16
+                text: qsTr("Renew subscription")
+                onClicked: PageController.goToPage(PageEnum.PageRenewal)
+            }
+
+            ListItemType {
+                Layout.fillWidth: true
+                Layout.topMargin: 8
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
                 text: qsTr("Signed-in devices")
@@ -162,7 +170,6 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
                 interactive: false
-                showSeparator: root.supportUrl !== ""
                 text: qsTr("Simultaneous connections")
                 subtitle: qsTr("Devices connected right now")
                 icon.source: "qrc:/images/controls/activity.svg"
@@ -177,13 +184,12 @@ PageType {
                 Layout.fillWidth: true
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
-                visible: root.supportUrl !== ""
                 showSeparator: false
-                text: qsTr("Renew through support")
-                subtitle: qsTr("Purchases are not available in the app")
-                icon.source: "qrc:/images/controls/telegram.svg"
-                trailingIconSource: "qrc:/images/controls/external-link.svg"
-                onClicked: Qt.openUrlExternally(root.supportUrl)
+                text: qsTr("Support")
+                subtitle: PanelFormat.telegramHandle(PanelController.support.telegram || "")
+                icon.source: "qrc:/images/controls/headphones.svg"
+                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+                onClicked: PageController.goToPage(PageEnum.PageSupport)
             }
 
             Item {

@@ -1,5 +1,6 @@
 #include "panelApiClient.h"
 
+#include <QHttpMultiPart>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
@@ -21,7 +22,8 @@ namespace
 
     int timeoutFor(const QString &path)
     {
-        const bool isSlow = path == QLatin1String("/servers") || path == QLatin1String("/sessions/start");
+        const bool isSlow = path == QLatin1String("/servers") || path == QLatin1String("/sessions/start")
+                || path == QLatin1String("/renewal");
         return isSlow ? slowRequestTimeoutMsecs : requestTimeoutMsecs;
     }
 
@@ -92,6 +94,16 @@ void PanelApiClient::get(const QString &path, Access access, const Callback &don
 void PanelApiClient::post(const QString &path, const QJsonObject &body, Access access, const Callback &done)
 {
     send({ "POST", path, body, access, {}, done });
+}
+
+void PanelApiClient::postForm(const QString &path, const QMap<QString, QString> &fields, const PanelFilePart &file,
+                              Access access, const Callback &done)
+{
+    Request request { "POST", path, {}, access, {}, done };
+    request.isForm = true;
+    request.formFields = fields;
+    request.formFile = file;
+    send(request);
 }
 
 void PanelApiClient::del(const QString &path, Access access, const Callback &done)
@@ -169,7 +181,9 @@ void PanelApiClient::send(Request request)
 
     QNetworkRequest networkRequest(QUrl(bases.at(m_endpointIndex % bases.size()) + request.path));
     networkRequest.setTransferTimeout(timeoutFor(request.path));
-    networkRequest.setHeader(QNetworkRequest::ContentTypeHeader, QByteArrayLiteral("application/json"));
+    if (!request.isForm) {
+        networkRequest.setHeader(QNetworkRequest::ContentTypeHeader, QByteArrayLiteral("application/json"));
+    }
     networkRequest.setRawHeader("Accept", "application/json");
     networkRequest.setRawHeader("Accept-Language", m_appSettingsRepository->getAppLanguage().bcp47Name().toUtf8());
     if (request.access == Access::Authorized) {
@@ -179,9 +193,32 @@ void PanelApiClient::send(Request request)
         networkRequest.setRawHeader("If-None-Match", request.ifNoneMatch);
     }
 
-    const QByteArray payload =
-            request.method == "POST" ? QJsonDocument(request.body).toJson(QJsonDocument::Compact) : QByteArray();
-    QNetworkReply *networkReply = m_network->sendCustomRequest(networkRequest, request.method, payload);
+    QNetworkReply *networkReply = nullptr;
+    if (request.isForm) {
+        auto *multiPart = new QHttpMultiPart(QHttpMultiPart::FormDataType);
+        for (auto field = request.formFields.cbegin(); field != request.formFields.cend(); ++field) {
+            QHttpPart part;
+            part.setHeader(QNetworkRequest::ContentDispositionHeader,
+                           QStringLiteral("form-data; name=\"%1\"").arg(field.key()));
+            part.setBody(field.value().toUtf8());
+            multiPart->append(part);
+        }
+        if (!request.formFile.data.isEmpty()) {
+            QHttpPart part;
+            part.setHeader(QNetworkRequest::ContentDispositionHeader,
+                           QStringLiteral("form-data; name=\"%1\"; filename=\"%2\"")
+                                   .arg(request.formFile.field, request.formFile.fileName));
+            part.setHeader(QNetworkRequest::ContentTypeHeader, request.formFile.contentType);
+            part.setBody(request.formFile.data);
+            multiPart->append(part);
+        }
+        networkReply = m_network->post(networkRequest, multiPart);
+        multiPart->setParent(networkReply);
+    } else {
+        const QByteArray payload =
+                request.method == "POST" ? QJsonDocument(request.body).toJson(QJsonDocument::Compact) : QByteArray();
+        networkReply = m_network->sendCustomRequest(networkRequest, request.method, payload);
+    }
     connect(networkReply, &QNetworkReply::finished, this, [this, networkReply, request]() {
         networkReply->deleteLater();
         handleReply(request, parseReply(networkReply));

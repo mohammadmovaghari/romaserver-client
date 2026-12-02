@@ -4,6 +4,7 @@
 #include <QByteArray>
 #include <QJsonObject>
 #include <QList>
+#include <QMap>
 #include <QObject>
 #include <QStringList>
 #include <functional>
@@ -30,6 +31,14 @@ struct PanelReply
     }
 };
 
+struct PanelFilePart
+{
+    QString field;
+    QString fileName;
+    QByteArray contentType;
+    QByteArray data;
+};
+
 class PanelApiClient : public QObject
 {
     Q_OBJECT
@@ -45,6 +54,8 @@ public:
 
     void get(const QString &path, Access access, const Callback &done, const QByteArray &ifNoneMatch = {});
     void post(const QString &path, const QJsonObject &body, Access access, const Callback &done);
+    void postForm(const QString &path, const QMap<QString, QString> &fields, const PanelFilePart &file, Access access,
+                  const Callback &done);
     void del(const QString &path, Access access, const Callback &done);
 
     bool hasSession() const;
@@ -68,6 +79,9 @@ private:
         Callback done;
         int endpointAttempts = 0;
         bool refreshed = false;
+        bool isForm = false;
+        QMap<QString, QString> formFields;
+        PanelFilePart formFile;
     };
 
     void send(Request request);

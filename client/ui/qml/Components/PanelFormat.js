@@ -107,5 +107,17 @@ function telegramHandle(url) {
 }
 
 function formatToman(amount) {
-    return Math.round(amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    const digits = Math.round(amount || 0).toString()
+    let result = ""
+    for (let i = 0; i < digits.length; ++i) {
+        if (i > 0 && (digits.length - i) % 3 === 0) {
+            result += ","
+        }
+        result += digits[i]
+    }
+    return result
+}
+
+function formatCardNumber(number) {
+    return (number || "").replace(/\D/g, "").replace(/(.{4})(?=.)/g, "$1 ")
 }

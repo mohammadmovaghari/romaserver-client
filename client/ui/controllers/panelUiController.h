@@ -24,6 +24,8 @@ class PanelUiController : public QObject
     Q_PROPERTY(QString selectedServiceId READ selectedServiceId NOTIFY selectedServiceChanged)
     Q_PROPERTY(QVariantMap support READ support NOTIFY appConfigChanged)
     Q_PROPERTY(QVariantMap maintenance READ maintenance NOTIFY appConfigChanged)
+    Q_PROPERTY(QVariantMap renewal READ renewal NOTIFY renewalChanged)
+    Q_PROPERTY(bool isRenewalSubmitting READ isRenewalSubmitting NOTIFY renewalChanged)
     Q_PROPERTY(QString serversError READ serversError NOTIFY stateChanged)
     Q_PROPERTY(bool isOffline READ isOffline NOTIFY stateChanged)
     Q_PROPERTY(QString blockingState READ blockingState NOTIFY stateChanged)
@@ -48,6 +50,8 @@ public:
     QString selectedServiceId() const;
     QVariantMap support() const;
     QVariantMap maintenance() const;
+    QVariantMap renewal() const;
+    bool isRenewalSubmitting() const;
     QString serversError() const;
     bool isOffline() const;
     QString blockingState() const;
@@ -68,6 +72,8 @@ public slots:
     void refresh();
     void refreshDevices();
     void removeDevice(const QString &deviceId);
+    void refreshRenewal();
+    void submitRenewal(const QString &planId, bool useWallet, const QString &receiptLocation, const QString &description);
     void selectService(const QString &serviceId);
 
 signals:
@@ -79,6 +85,9 @@ signals:
     void selectedServiceChanged();
     void appConfigChanged();
     void stateChanged();
+    void renewalChanged();
+    void renewalSubmitted(const QString &status);
+    void renewalFailed(const QString &message);
 
     void loginFailed(const QString &message, const QString &code);
     void deviceLimitReached(const QVariantList &devices);
@@ -99,6 +108,7 @@ private:
     void updateServersError(const PanelReply &reply, const PanelServersController::SyncReport &report);
     void setBusy(bool busy);
     QString messageFor(const PanelReply &reply) const;
+    QString renewalErrorMessage(const PanelReply &reply) const;
 
     PanelAccountController *m_accountController;
     PanelServersController *m_serversController;
@@ -110,6 +120,8 @@ private:
     int m_busyCount = 0;
     bool m_isOffline = false;
     QString m_serversError;
+    QVariantMap m_renewal;
+    bool m_isRenewalSubmitting = false;
     QString m_blockedByError;
 };
 

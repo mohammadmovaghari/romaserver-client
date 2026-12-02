@@ -17,9 +17,11 @@ Item {
     property string description
     property string primaryText
     property string secondaryText
+    property string tertiaryText
 
     signal primaryClicked()
     signal secondaryClicked()
+    signal tertiaryClicked()
 
     ColumnLayout {
         anchors.left: parent.left
@@ -77,6 +79,15 @@ Item {
             variant: ButtonType.Secondary
             text: root.secondaryText
             onClicked: root.secondaryClicked()
+        }
+
+        ButtonType {
+            Layout.fillWidth: true
+            Layout.topMargin: 4
+            visible: root.tertiaryText !== ""
+            variant: ButtonType.Text
+            text: root.tertiaryText
+            onClicked: root.tertiaryClicked()
         }
     }
 }

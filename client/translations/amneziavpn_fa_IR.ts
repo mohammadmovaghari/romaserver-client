@@ -1037,6 +1037,125 @@ Already installed containers were found on the server. All installed containers 
     </message>
 </context>
 <context>
+    <name>PageRenewal</name>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="71"/>
+        <source>The subscription has been renewed.</source>
+        <translation>اشتراک تمدید شد.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="74"/>
+        <source>Request sent. Waiting for the seller&apos;s approval.</source>
+        <translation>درخواست ارسال شد. منتظر تأیید فروشنده است.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="86"/>
+        <source>Images (*.jpg *.jpeg *.png *.webp)</source>
+        <translation>تصاویر (*.jpg *.jpeg *.png *.webp)</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="108"/>
+        <source>Renew subscription</source>
+        <translation>تمدید اشتراک</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="121"/>
+        <source>To renew, contact support.</source>
+        <translation>برای تمدید با پشتیبانی تماس بگیرید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="139"/>
+        <source>Choose a plan</source>
+        <translation>انتخاب پلن</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="150"/>
+        <source>%1 days</source>
+        <translation>%1 روز</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="151"/>
+        <source>%1 GB</source>
+        <translation>%1 گیگابایت</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="151"/>
+        <source>Unlimited</source>
+        <translation>نامحدود</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="152"/>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="186"/>
+        <source>%1 Toman</source>
+        <translation>%1 تومان</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="163"/>
+        <source>Payment</source>
+        <translation>پرداخت</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="169"/>
+        <source>Pay from wallet</source>
+        <translation>پرداخت از کیف پول</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="170"/>
+        <source>Balance: %1 Toman</source>
+        <translation>موجودی: %1 تومان</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="180"/>
+        <source>Amount due</source>
+        <translation>مبلغ قابل پرداخت</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="194"/>
+        <source>The wallet covers the full price. No receipt is needed.</source>
+        <translation>کیف پول کل مبلغ را پوشش می‌دهد. نیازی به رسید نیست.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="207"/>
+        <source>Transfer the amount to one of these cards:</source>
+        <translation>مبلغ را به یکی از این کارت‌ها واریز کنید:</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="224"/>
+        <source>Copy</source>
+        <translation>کپی</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="227"/>
+        <source>Copied</source>
+        <translation>کپی شد</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="251"/>
+        <source>Choose receipt photo</source>
+        <translation>انتخاب عکس رسید</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="251"/>
+        <source>Change receipt photo</source>
+        <translation>تغییر عکس رسید</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="261"/>
+        <source>Description (amount, date, tracking number)</source>
+        <translation>توضیحات (مبلغ، تاریخ، شماره پیگیری)</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="271"/>
+        <source>Your previous request is still waiting for approval.</source>
+        <translation>درخواست قبلی شما هنوز در انتظار تأیید است.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageRenewal.qml" line="279"/>
+        <source>Confirm and send</source>
+        <translation>تأیید و ارسال</translation>
+    </message>
+</context>
+<context>
     <name>PageServers</name>
     <message>
         <location filename="../ui/qml/Pages2/PageServers.qml" line="74"/>
@@ -1777,108 +1896,108 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PageSubscription</name>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="40"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="39"/>
         <source>My account</source>
         <translation>حساب من</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="45"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="44"/>
         <source>Refresh</source>
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="94"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="93"/>
         <source>Active</source>
         <translation>فعال</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="95"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="94"/>
         <source>Expired</source>
         <translation>منقضی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="96"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="95"/>
         <source>Out of traffic</source>
         <translation>حجم تمام شده</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="97"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="96"/>
         <source>Disabled</source>
         <translation>غیرفعال</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="115"/>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="130"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="114"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="129"/>
         <source>Unlimited</source>
         <translation>نامحدود</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="115"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="114"/>
         <source>left</source>
         <translation>مانده</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="124"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="123"/>
         <source>Used</source>
         <translation>مصرف</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="127"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="126"/>
         <source>Total</source>
         <translation>کل</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="133"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="132"/>
         <source>Expires</source>
         <translation>انقضا</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="136"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="135"/>
         <source>No expiry date</source>
         <translation>بدون محدودیت زمانی</translation>
     </message>
     <message numerus="yes">
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="136"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="135"/>
         <source>%n day(s) left</source>
         <translation>
             <numerusform>%n روز مانده</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="148"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="147"/>
+        <source>Renew subscription</source>
+        <translation>تمدید اشتراک</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="156"/>
         <source>Signed-in devices</source>
         <translation>دستگاه‌های وارد شده</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="149"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="157"/>
         <source>Manage and sign out</source>
         <translation>مدیریت و خروج</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="156"/>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="172"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="164"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="179"/>
         <source>%1 of %2</source>
         <translation>%1 از %2</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="166"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="173"/>
         <source>Simultaneous connections</source>
         <translation>اتصال هم‌زمان</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="167"/>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="174"/>
         <source>Devices connected right now</source>
         <translation>دستگاه‌های وصل در این لحظه</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="182"/>
-        <source>Renew through support</source>
-        <translation>تمدید از پشتیبانی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="183"/>
-        <source>Purchases are not available in the app</source>
-        <translation>خرید داخل اپ وجود ندارد</translation>
+        <location filename="../ui/qml/Pages2/PageSubscription.qml" line="188"/>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
     </message>
 </context>
 <context>
@@ -1894,7 +2013,7 @@ Already installed containers were found on the server. All installed containers 
         <translation>برای تمدید، حجم و هر مشکل سرویس با پشتیبانی در تماس باشید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageSupport.qml" line="54"/>
+        <location filename="../ui/qml/Pages2/PageSupport.qml" line="55"/>
         <source>Support contacts are not set up yet</source>
         <translation>اطلاعات تماس پشتیبانی هنوز تنظیم نشده است</translation>
     </message>
@@ -1902,72 +2021,78 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PanelBlockingOverlay</name>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="50"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="57"/>
         <source>Update the app</source>
         <translation>اپ را به‌روزرسانی کنید</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="51"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="58"/>
         <source>Under maintenance</source>
         <translation>در حال تعمیر</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="52"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="59"/>
         <source>Your subscription has ended</source>
         <translation>اشتراک شما تمام شده</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="53"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="60"/>
         <source>Your traffic is used up</source>
         <translation>حجم شما تمام شده</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="54"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="61"/>
         <source>Account disabled</source>
         <translation>حساب غیرفعال است</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="60"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="67"/>
         <source>This version is no longer supported.</source>
         <translation>این نسخه دیگر پشتیبانی نمی‌شود.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="62"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="69"/>
         <source>Renew your subscription to continue.</source>
         <translation>برای ادامه اشتراک را تمدید کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="63"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="70"/>
         <source>The connection was closed. Contact support for more traffic.</source>
         <translation>اتصال قطع شد. برای حجم تازه با پشتیبانی تماس بگیرید.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="64"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="71"/>
         <source>Access for this account has been closed.</source>
         <translation>دسترسی این حساب بسته شده است.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="70"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="77"/>
         <source>Get the new version</source>
         <translation>دریافت نسخهٔ جدید</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="71"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="78"/>
         <source>Try again</source>
         <translation>تلاش دوباره</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="72"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="80"/>
+        <source>Renew subscription</source>
+        <translation>تمدید اشتراک</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="81"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="94"/>
         <source>Contact support</source>
         <translation>تماس با پشتیبانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="79"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="88"/>
         <source>View account</source>
         <translation>مشاهدهٔ حساب</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="80"/>
+        <location filename="../ui/qml/Components/PanelBlockingOverlay.qml" line="89"/>
         <source>Sign out</source>
         <translation>خروج از حساب</translation>
     </message>
@@ -1983,37 +2108,72 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PanelUiController</name>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="298"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="309"/>
         <source>Could not load servers: the panel did not respond.</source>
         <translation>بارگیری سرورها ممکن نبود: پنل پاسخ نداد.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="301"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="312"/>
         <source>Could not load servers (code %1).</source>
         <translation>بارگیری سرورها ممکن نبود (کد %1).</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="302"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="313"/>
         <source>Could not load servers (code %1): %2</source>
         <translation>بارگیری سرورها ممکن نبود (کد %1): %2</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="306"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="317"/>
         <source>%1 of %2 services were rejected: %3.</source>
         <translation>%1 از %2 سرویس رد شد: %3.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="311"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="322"/>
         <source>The panel returned no services for your account.</source>
         <translation>پنل برای حساب شما سرویسی برنگرداند.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="380"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="397"/>
+        <source>Attach a photo of the payment receipt.</source>
+        <translation>عکس رسید پرداخت را پیوست کنید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="400"/>
+        <source>The receipt must be a JPG, PNG or WebP image.</source>
+        <translation>رسید باید تصویر JPG، PNG یا WebP باشد.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="403"/>
+        <source>The receipt image must be up to 5 MB.</source>
+        <translation>حجم تصویر رسید باید حداکثر ۵ مگابایت باشد.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="406"/>
+        <source>This plan is not available any more. Refresh the list and choose again.</source>
+        <translation>این پلن دیگر در دسترس نیست. فهرست را تازه کنید و دوباره انتخاب کنید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="409"/>
+        <source>Your previous request is still waiting for approval.</source>
+        <translation>درخواست قبلی شما هنوز در انتظار تأیید است.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="412"/>
+        <source>Renewal from the app is not available. Contact support.</source>
+        <translation>تمدید از داخل برنامه در دسترس نیست. با پشتیبانی تماس بگیرید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="415"/>
+        <source>Renewal failed. Please try again later.</source>
+        <translation>تمدید ناموفق بود. لطفاً بعداً دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/controllers/panelUiController.cpp" line="458"/>
         <source>Cannot reach the server. Check your internet connection and try again.</source>
         <translation>اتصال به سرور برقرار نشد. اینترنت خود را بررسی کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <location filename="../ui/controllers/panelUiController.cpp" line="385"/>
+        <location filename="../ui/controllers/panelUiController.cpp" line="463"/>
         <source>Something went wrong. Please try again.</source>
         <translation>مشکلی پیش آمد. لطفاً دوباره تلاش کنید.</translation>
     </message>
@@ -2941,6 +3101,44 @@ For more detailed information, you can
         <location filename="../ui/qml/Controls2/RadioItemType.qml" line="43"/>
         <source>Available in Premium</source>
         <translation>در Premium در دسترس است</translation>
+    </message>
+</context>
+<context>
+    <name>RenewalRequestCard</name>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="45"/>
+        <source>Approved</source>
+        <translation>تأیید شد</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="46"/>
+        <source>Rejected</source>
+        <translation>رد شد</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="46"/>
+        <source>Waiting for approval</source>
+        <translation>در انتظار تأیید</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="53"/>
+        <source>%1 Toman · %2</source>
+        <translation>%1 تومان · %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="60"/>
+        <source>Your request was sent. The subscription is renewed after the seller approves the payment.</source>
+        <translation>درخواست شما ارسال شد. پس از تأیید پرداخت توسط فروشنده، اشتراک تمدید می‌شود.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="67"/>
+        <source>The subscription has been renewed.</source>
+        <translation>اشتراک تمدید شد.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/RenewalRequestCard.qml" line="74"/>
+        <source>Seller&apos;s note: %1</source>
+        <translation>توضیح فروشنده: %1</translation>
     </message>
 </context>
 <context>

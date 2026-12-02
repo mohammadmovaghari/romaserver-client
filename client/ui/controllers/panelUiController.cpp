@@ -53,6 +53,7 @@ PanelUiController::PanelUiController(PanelAccountController *accountController, 
         m_serversController->removeAll();
         m_account.clear();
         m_devices.clear();
+        m_renewal.clear();
         m_blockedByError.clear();
         emit accountChanged();
         emit devicesChanged();
@@ -111,6 +112,16 @@ QVariantMap PanelUiController::support() const
 QVariantMap PanelUiController::maintenance() const
 {
     return m_accountController->cachedAppConfig().value(key::maintenance).toObject().toVariantMap();
+}
+
+QVariantMap PanelUiController::renewal() const
+{
+    return m_renewal;
+}
+
+bool PanelUiController::isRenewalSubmitting() const
+{
+    return m_isRenewalSubmitting;
 }
 
 QString PanelUiController::serversError() const
@@ -337,6 +348,73 @@ void PanelUiController::removeDevice(const QString &deviceId)
             reportFailure(reply);
         }
     });
+}
+
+void PanelUiController::refreshRenewal()
+{
+    setBusy(true);
+    m_accountController->fetchRenewal([this](const PanelReply &reply) {
+        setBusy(false);
+        if (reply.isSuccess()) {
+            m_renewal = reply.body.toVariantMap();
+            emit renewalChanged();
+        } else {
+            reportFailure(reply);
+        }
+    });
+}
+
+void PanelUiController::submitRenewal(const QString &planId, bool useWallet, const QString &receiptLocation,
+                                      const QString &description)
+{
+    m_isRenewalSubmitting = true;
+    emit renewalChanged();
+    m_accountController->submitRenewal(planId, useWallet, receiptLocation, description, [this](const PanelReply &reply) {
+        m_isRenewalSubmitting = false;
+        emit renewalChanged();
+        if (!reply.isSuccess()) {
+            emit renewalFailed(renewalErrorMessage(reply));
+            return;
+        }
+
+        const QString status = reply.body.value(QLatin1String("status")).toString();
+        if (status == QLatin1String("extended")) {
+            refresh();
+        }
+        refreshRenewal();
+        emit renewalSubmitted(status);
+    });
+}
+
+QString PanelUiController::renewalErrorMessage(const PanelReply &reply) const
+{
+    if (reply.networkError) {
+        return messageFor(reply);
+    }
+
+    const QString &code = reply.errorCode;
+    if (code == QLatin1String("receipt_required")) {
+        return tr("Attach a photo of the payment receipt.");
+    }
+    if (code == QLatin1String("receipt_invalid") || code == QLatin1String("receipt_unreadable")) {
+        return tr("The receipt must be a JPG, PNG or WebP image.");
+    }
+    if (code == QLatin1String("receipt_too_large")) {
+        return tr("The receipt image must be up to 5 MB.");
+    }
+    if (code == QLatin1String("plan_not_available")) {
+        return tr("This plan is not available any more. Refresh the list and choose again.");
+    }
+    if (code == QLatin1String("renewal_pending")) {
+        return tr("Your previous request is still waiting for approval.");
+    }
+    if (code == QLatin1String("renewal_unavailable")) {
+        return tr("Renewal from the app is not available. Contact support.");
+    }
+    if (code == QLatin1String("renewal_failed")) {
+        return tr("Renewal failed. Please try again later.");
+    }
+    return messageFor(reply);
 }
 
 void PanelUiController::selectService(const QString &serviceId)
