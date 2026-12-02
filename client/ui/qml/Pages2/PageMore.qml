@@ -10,11 +10,10 @@ import "../Controls2"
 import "../Controls2/TextTypes"
 import "../Config"
 import "../Components"
+import "../Components/PanelFormat.js" as PanelFormat
 
 PageType {
     id: root
-
-    readonly property var support: PanelController.support
 
     FlickableType {
         anchors.top: parent.top
@@ -80,48 +79,18 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
                 level: SectionHeaderType.Section
-                visible: telegramItem.visible || emailItem.visible || websiteItem.visible || termsItem.visible || privacyItem.visible
                 headerText: qsTr("Support")
             }
 
             ListItemType {
-                id: telegramItem
-
                 Layout.fillWidth: true
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
-                visible: !!root.support.telegram
-                text: qsTr("Telegram support")
-                icon.source: "qrc:/images/controls/telegram.svg"
-                trailingIconSource: "qrc:/images/controls/external-link.svg"
-                onClicked: Qt.openUrlExternally(root.support.telegram)
-            }
-
-            ListItemType {
-                id: emailItem
-
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                visible: !!root.support.email
-                text: qsTr("Email support")
-                subtitle: root.support.email || ""
-                icon.source: "qrc:/images/controls/mail.svg"
-                trailingIconSource: "qrc:/images/controls/external-link.svg"
-                onClicked: Qt.openUrlExternally("mailto:" + root.support.email)
-            }
-
-            ListItemType {
-                id: websiteItem
-
-                Layout.fillWidth: true
-                Layout.leftMargin: 16
-                Layout.rightMargin: 16
-                visible: !!root.support.website
-                text: qsTr("Website")
-                icon.source: "qrc:/images/controls/globe-2.svg"
-                trailingIconSource: "qrc:/images/controls/external-link.svg"
-                onClicked: Qt.openUrlExternally(root.support.website)
+                text: qsTr("Support")
+                subtitle: PanelFormat.telegramHandle(PanelController.support.telegram || "")
+                icon.source: "qrc:/images/controls/headphones.svg"
+                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+                onClicked: PageController.goToPage(PageEnum.PageSupport)
             }
 
             ListItemType {

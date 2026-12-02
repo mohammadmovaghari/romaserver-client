@@ -100,3 +100,12 @@ function handshakeAgeSeconds(epochSeconds, nowMilliseconds) {
     }
     return Math.max(0, Math.floor(nowMilliseconds / 1000 - epochSeconds))
 }
+
+function telegramHandle(url) {
+    const match = /^(?:https?:\/\/)?(?:t|telegram)\.me\/([A-Za-z0-9_]{4,})\/?(?:[?#].*)?$/.exec((url || "").trim())
+    return match ? "@" + match[1] : ""
+}
+
+function formatToman(amount) {
+    return Math.round(amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+}

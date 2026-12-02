@@ -963,89 +963,75 @@ Already installed containers were found on the server. All installed containers 
 <context>
     <name>PageMore</name>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="33"/>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="52"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="32"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="51"/>
         <source>Settings</source>
         <translation>تنظیمات</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="42"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="41"/>
         <source>Signed in</source>
         <translation>وارد شده‌اید</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="59"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="58"/>
         <source>Connection</source>
         <translation>ارتباط</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="60"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="59"/>
         <source>Kill Switch, split tunneling, DNS</source>
         <translation>Kill Switch، جداسازی ترافیک، DNS</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="70"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="69"/>
         <source>Application</source>
         <translation>برنامه</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="71"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="70"/>
         <source>Auto connect, notifications, logs</source>
         <translation>اتصال خودکار، اعلان‌ها، گزارش‌ها</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="84"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="82"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="89"/>
         <source>Support</source>
         <translation>پشتیبانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="94"/>
-        <source>Telegram support</source>
-        <translation>پشتیبانی تلگرام</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="107"/>
-        <source>Email support</source>
-        <translation>پشتیبانی ایمیلی</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="121"/>
-        <source>Website</source>
-        <translation>وب‌سایت</translation>
-    </message>
-    <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="134"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="103"/>
         <source>Terms of use</source>
         <translation>قوانین و مقررات</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="147"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="116"/>
         <source>Privacy policy</source>
         <translation>حریم خصوصی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="160"/>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="164"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="129"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="133"/>
         <source>Sign out</source>
         <translation>خروج از حساب</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="162"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="131"/>
         <source>Sign out of your account?</source>
         <translation>خروج از حساب؟</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="163"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="132"/>
         <source>You will be disconnected and this device will lose access until you sign in again.</source>
         <translation>اتصال شما قطع می‌شود و این دستگاه تا ورود دوباره دسترسی نخواهد داشت.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="164"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="133"/>
         <source>Cancel</source>
         <translation>انصراف</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="179"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="148"/>
         <source>Version %1</source>
         <translation>نسخهٔ %1</translation>
     </message>
@@ -1893,6 +1879,24 @@ Already installed containers were found on the server. All installed containers 
         <location filename="../ui/qml/Pages2/PageSubscription.qml" line="183"/>
         <source>Purchases are not available in the app</source>
         <translation>خرید داخل اپ وجود ندارد</translation>
+    </message>
+</context>
+<context>
+    <name>PageSupport</name>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSupport.qml" line="29"/>
+        <source>Support</source>
+        <translation>پشتیبانی</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSupport.qml" line="39"/>
+        <source>Contact support for renewal, traffic and any problems with the service.</source>
+        <translation>برای تمدید، حجم و هر مشکل سرویس با پشتیبانی در تماس باشید.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSupport.qml" line="54"/>
+        <source>Support contacts are not set up yet</source>
+        <translation>اطلاعات تماس پشتیبانی هنوز تنظیم نشده است</translation>
     </message>
 </context>
 <context>
@@ -3120,6 +3124,35 @@ For more detailed information, you can
         <location filename="../ui/controllers/api/subscriptionUiController.cpp" line="803"/>
         <source>Server &apos;%1&apos; was removed</source>
         <translation>سرور %1 حذف شد</translation>
+    </message>
+</context>
+<context>
+    <name>SupportContactList</name>
+    <message>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="23"/>
+        <source>Copied</source>
+        <translation>کپی شد</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="30"/>
+        <source>Telegram</source>
+        <translation>تلگرام</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="37"/>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="53"/>
+        <source>Copy</source>
+        <translation>کپی</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="46"/>
+        <source>Email</source>
+        <translation>ایمیل</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Components/SupportContactList.qml" line="63"/>
+        <source>Website</source>
+        <translation>وب‌سایت</translation>
     </message>
 </context>
 <context>
