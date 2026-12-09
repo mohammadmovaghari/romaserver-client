@@ -62,7 +62,7 @@ Window  {
         console.warn("Scene graph error:", error, message)
     }
 
-    title: "RomaVpn"
+    title: "ROMASERVER"
 
     Loader {
         active: Qt.platform.os === "android"
@@ -132,6 +132,11 @@ Window  {
 
     QuestionDrawer {
         id: questionDrawer
+    }
+
+    SplashScreen {
+        anchors.fill: parent
+        z: 10
     }
 
     LoadingOverlayType {

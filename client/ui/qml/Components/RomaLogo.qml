@@ -9,7 +9,7 @@ Item {
     Image {
         anchors.fill: parent
         sourceSize: Qt.size(parent.size * Screen.devicePixelRatio, parent.size * Screen.devicePixelRatio)
-        source: "qrc:/images/romavpnLogo.svg"
+        source: "qrc:/images/romavpnLogo.png"
         fillMode: Image.PreserveAspectFit
         smooth: true
     }

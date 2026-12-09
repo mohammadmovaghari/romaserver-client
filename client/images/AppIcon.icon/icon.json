@@ -1,8 +1,8 @@
 {
   "fill" : {
     "linear-gradient" : [
-      "srgb:1.00000,0.52941,0.25098,1.00000",
-      "srgb:1.00000,0.41569,0.10196,1.00000"
+      "srgb:0.88627,0.29412,0.09020,1.00000",
+      "srgb:0.88627,0.29412,0.09020,1.00000"
     ],
     "orientation" : {
       "start" : {
@@ -21,11 +21,11 @@
         {
           "image-name-specializations" : [
             {
-              "value" : "01-mark.svg"
+              "value" : "01-mark.png"
             },
             {
               "appearance" : "tinted",
-              "value" : "02-mark-mono.svg"
+              "value" : "02-mark-mono.png"
             }
           ],
           "name" : "01-mark"

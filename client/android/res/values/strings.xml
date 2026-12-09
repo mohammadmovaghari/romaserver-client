@@ -14,11 +14,11 @@
 
     <string name="vpnGranted">مجوز VPN داده شد</string>
     <string name="vpnSetupFailed">خطا در راه‌اندازی VPN</string>
-    <string name="vpnSetupFailedMessage">برای اتصال به RomaVpn لطفاً این کارها را انجام دهید:\n\n- به برنامه اجازه دهید اتصال VPN بسازد\n- گزینهٔ «VPN همیشه روشن» را برای هر برنامهٔ VPN دیگر در تنظیمات VPN سیستم خاموش کنید</string>
+    <string name="vpnSetupFailedMessage">برای اتصال به ROMASERVER لطفاً این کارها را انجام دهید:\n\n- به برنامه اجازه دهید اتصال VPN بسازد\n- گزینهٔ «VPN همیشه روشن» را برای هر برنامهٔ VPN دیگر در تنظیمات VPN سیستم خاموش کنید</string>
     <string name="openVpnSettings">باز کردن تنظیمات VPN</string>
 
-    <string name="notificationChannelDescription">اعلان سرویس RomaVpn</string>
-    <string name="notificationDialogTitle">سرویس RomaVpn</string>
+    <string name="notificationChannelDescription">اعلان سرویس ROMASERVER</string>
+    <string name="notificationDialogTitle">سرویس ROMASERVER</string>
     <string name="notificationDialogMessage">وضعیت VPN در نوار وضعیت نمایش داده شود؟</string>
     <string name="notificationSettingsDialogTitle">تنظیمات اعلان</string>
     <string name="notificationSettingsDialogMessage">برای نمایش اعلان‌ها باید اعلان‌ها را در تنظیمات سیستم فعال کنید</string>

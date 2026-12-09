@@ -6,7 +6,7 @@
     <qresource prefix="/images">
         <file>amneziaLogo.svg</file>
         <file>AmneziaVPN.png</file>
-        <file alias="romavpnLogo.svg">../../branding/romavpn-logo.svg</file>
+        <file>romavpnLogo.png</file>
         <file>controls/alert-circle.svg</file>
         <file>controls/alert-triangle.svg</file>
         <file>update/updateHeroDark.jpg</file>

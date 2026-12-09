@@ -86,7 +86,7 @@ PageType {
 
                 H3TextType {
                     Layout.fillWidth: true
-                    text: "RomaVpn"
+                    text: "ROMASERVER"
                 }
             }
 

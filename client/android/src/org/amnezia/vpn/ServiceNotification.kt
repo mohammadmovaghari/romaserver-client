@@ -66,7 +66,7 @@ class ServiceNotification(private val context: Context) {
 
         return notificationBuilder
             .setSmallIcon(R.drawable.ic_amnezia_round)
-            .setContentTitle((serverName ?: "RomaVpn") + (protocol?.let { " $it" } ?: ""))
+            .setContentTitle((serverName ?: "ROMASERVER") + (protocol?.let { " $it" } ?: ""))
             .setContentText(context.getString(state))
             .setSubText(speedString)
             .setWhen(System.currentTimeMillis())
@@ -158,7 +158,7 @@ class ServiceNotification(private val context: Context) {
                         .setSound(null, null)
                         .setVibrationEnabled(false)
                         .setLightsEnabled(false)
-                        .setName("RomaVpn")
+                        .setName("ROMASERVER")
                         .setDescription(context.resources.getString(R.string.notificationChannelDescription))
                         .build()
                 )

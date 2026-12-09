@@ -1,4 +1,4 @@
-name: 'RomaVpn build'
+name: 'ROMASERVER build'
 
 on:
   push:
@@ -105,7 +105,7 @@ jobs:
           pass=$(openssl rand -hex 16)
           echo "::add-mask::$pass"
           keytool -genkeypair -keystore "$RUNNER_TEMP/android.keystore" -alias "$alias" -keyalg RSA -keysize 2048 \
-            -validity 10000 -storepass "$pass" -keypass "$pass" -dname "CN=RomaVpn"
+            -validity 10000 -storepass "$pass" -keypass "$pass" -dname "CN=ROMASERVER"
         fi
         echo "QT_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/android.keystore" >> "$GITHUB_ENV"
         echo "QT_ANDROID_KEYSTORE_ALIAS=$alias" >> "$GITHUB_ENV"
@@ -129,7 +129,7 @@ jobs:
     - name: 'Upload APK'
       uses: actions/upload-artifact@v4
       with:
-        name: RomaVpn-android
+        name: ROMASERVER-android
         path: deploy/artifacts/RomaVpn.apk
         if-no-files-found: error
         retention-days: 14
@@ -205,13 +205,13 @@ jobs:
         app=$(find build/derived/Build/Products -name '*.app' -maxdepth 3 | head -1)
         mkdir -p artifacts/Payload
         cp -R "$app" artifacts/Payload/
-        (cd artifacts && zip -qr RomaVpn-unsigned.ipa Payload && rm -rf Payload)
+        (cd artifacts && zip -qr ROMASERVER-unsigned.ipa Payload && rm -rf Payload)
         ls -l artifacts
 
     - name: 'Upload IPA'
       uses: actions/upload-artifact@v4
       with:
-        name: RomaVpn-ios-unsigned
+        name: ROMASERVER-ios-unsigned
         path: deploy/artifacts/*.ipa
         if-no-files-found: error
         retention-days: 14
