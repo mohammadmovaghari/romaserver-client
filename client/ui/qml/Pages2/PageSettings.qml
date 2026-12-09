@@ -123,6 +123,18 @@ PageType {
                 Layout.leftMargin: 16
                 Layout.rightMargin: 16
 
+                text: qsTr("Become a reseller")
+                icon.source: "qrc:/images/controls/share-2.svg"
+                trailingIconSource: "qrc:/images/controls/chevron-right.svg"
+
+                onClicked: PageController.goToPage(PageEnum.PageSettingsAgencyRequest)
+            }
+
+            ListItemType {
+                Layout.fillWidth: true
+                Layout.leftMargin: 16
+                Layout.rightMargin: 16
+
                 text: qsTr("About AmneziaVPN")
                 icon.source: "qrc:/images/controls/amnezia.svg"
                 trailingIconSource: "qrc:/images/controls/chevron-right.svg"

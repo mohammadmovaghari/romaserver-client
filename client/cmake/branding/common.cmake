@@ -17,6 +17,10 @@ if(NOT CLIENT_KEYCHAIN_NAME)
     set(CLIENT_KEYCHAIN_NAME "${CLIENT_APPLICATION_NAME}-Keychain" CACHE STRING "QtKeychain service name used for encrypted settings keys")
 endif()
 
+if(NOT PANEL_BASE_URL)
+    set(PANEL_BASE_URL "" CACHE STRING "Base URL of the panel that receives agency requests")
+endif()
+
 # -- QML entry points and UI resources
 if(NOT CLIENT_QML_ENTRYPOINT)
     set(CLIENT_QML_ENTRYPOINT "qrc:/ui/qml/main2.qml" CACHE STRING "Main QML entrypoint URL")
