@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fa_IR">
 <context>
+    <name>AgencyRequestController</name>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="55"/>
+        <source>Full name must be between %1 and %2 characters</source>
+        <translation>نام و نام خانوادگی باید بین %1 تا %2 نویسه باشد</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="58"/>
+        <source>Enter a valid mobile number, for example 09123456789</source>
+        <translation>یک شمارهٔ موبایل معتبر وارد کنید، مثلاً 09123456789</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="61"/>
+        <source>Enter a valid email address</source>
+        <translation>یک نشانی ایمیل معتبر وارد کنید</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="64"/>
+        <source>Telegram username must be at most %1 characters</source>
+        <translation>آیدی تلگرام باید حداکثر %1 نویسه باشد</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="67"/>
+        <source>Description must be at most %1 characters</source>
+        <translation>توضیحات باید حداکثر %1 نویسه باشد</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="111"/>
+        <source>The request contains invalid data. Check the fields and try again</source>
+        <translation>درخواست دادهٔ نامعتبر دارد. فیلدها را بررسی و دوباره تلاش کنید</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="113"/>
+        <source>Too many requests. Please try again in a minute</source>
+        <translation>درخواست‌ها بیش از حد است. یک دقیقه بعد دوباره تلاش کنید</translation>
+    </message>
+    <message>
+        <location filename="../core/controllers/agencyRequestController.cpp" line="115"/>
+        <source>Could not send the request. Check your connection and try again</source>
+        <translation>ارسال درخواست انجام نشد. اتصال خود را بررسی و دوباره تلاش کنید</translation>
+    </message>
+</context>
+<context>
     <name>AlertDialogType</name>
     <message>
         <location filename="../ui/qml/Controls2/AlertDialogType.qml" line="16"/>
@@ -1000,38 +1043,43 @@ Already installed containers were found on the server. All installed containers 
         <translation>پشتیبانی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="103"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="100"/>
+        <source>Become a reseller</source>
+        <translation>همکاری در فروش</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="113"/>
         <source>Terms of use</source>
         <translation>قوانین و مقررات</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="116"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="126"/>
         <source>Privacy policy</source>
         <translation>حریم خصوصی</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="129"/>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="133"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="139"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="143"/>
         <source>Sign out</source>
         <translation>خروج از حساب</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="131"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="141"/>
         <source>Sign out of your account?</source>
         <translation>خروج از حساب؟</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="132"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="142"/>
         <source>You will be disconnected and this device will lose access until you sign in again.</source>
         <translation>اتصال شما قطع می‌شود و این دستگاه تا ورود دوباره دسترسی نخواهد داشت.</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="133"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="143"/>
         <source>Cancel</source>
         <translation>انصراف</translation>
     </message>
     <message>
-        <location filename="../ui/qml/Pages2/PageMore.qml" line="148"/>
+        <location filename="../ui/qml/Pages2/PageMore.qml" line="158"/>
         <source>Version %1</source>
         <translation>نسخهٔ %1</translation>
     </message>
@@ -1191,6 +1239,65 @@ Already installed containers were found on the server. All installed containers 
         <location filename="../ui/qml/Pages2/PageServers.qml" line="142"/>
         <source>Nothing matches your search</source>
         <translation>نتیجه‌ای پیدا نشد</translation>
+    </message>
+</context>
+<context>
+    <name>PageSettingsAgencyRequest</name>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="22"/>
+        <source>Your request has been registered. We will contact you after reviewing it.</source>
+        <translation>درخواست شما ثبت شد. پس از بررسی با شما تماس می‌گیریم.</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="52"/>
+        <source>Become a reseller</source>
+        <translation>همکاری در فروش</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="53"/>
+        <source>Fill in the form and we will contact you</source>
+        <translation>فرم را پر کنید تا با شما تماس بگیریم</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="68"/>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="69"/>
+        <source>Full name</source>
+        <translation>نام و نام خانوادگی</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="78"/>
+        <source>Mobile number</source>
+        <translation>شمارهٔ موبایل</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="89"/>
+        <source>Email (optional)</source>
+        <translation>ایمیل (اختیاری)</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="90"/>
+        <source>Email</source>
+        <translation>ایمیل</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="99"/>
+        <source>Telegram username (optional)</source>
+        <translation>آیدی تلگرام (اختیاری)</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="100"/>
+        <source>Telegram username</source>
+        <translation>آیدی تلگرام</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="109"/>
+        <source>Description (optional)</source>
+        <translation>توضیحات (اختیاری)</translation>
+    </message>
+    <message>
+        <location filename="../ui/qml/Pages2/PageSettingsAgencyRequest.qml" line="126"/>
+        <source>Submit request</source>
+        <translation>ارسال درخواست</translation>
     </message>
 </context>
 <context>

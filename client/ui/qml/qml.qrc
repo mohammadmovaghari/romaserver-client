@@ -108,6 +108,7 @@
 
         <file>Pages2/PageSettingsApplication.qml</file>
         <file>Pages2/PageSettingsAppSplitTunneling.qml</file>
+        <file>Pages2/PageSettingsAgencyRequest.qml</file>
         <file>Pages2/PageSettingsConnection.qml</file>
         <file>Pages2/PageSettingsDns.qml</file>
         <file>Pages2/PageSettingsKillSwitch.qml</file>

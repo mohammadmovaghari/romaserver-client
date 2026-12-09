@@ -174,6 +174,7 @@ void CoreController::initCoreControllers()
     m_storePurchaseController = new StorePurchaseController(m_serversRepository, m_appSettingsRepository);
     m_newsController = new NewsController(m_appSettingsRepository, m_serversRepository);
     m_updateController = new UpdateController(m_appSettingsRepository, this);
+    m_agencyRequestController = new AgencyRequestController(this);
     
     m_installController = new InstallController(m_serversRepository, m_appSettingsRepository, this);
     m_exportController = new ExportController(m_serversRepository, m_appSettingsRepository, this);
@@ -273,6 +274,9 @@ void CoreController::initControllers()
 
     m_updateUiController = new UpdateUiController(m_updateController, this);
     setQmlContextProperty("UpdateController", m_updateUiController);
+
+    m_agencyRequestUiController = new AgencyRequestUiController(m_agencyRequestController, this);
+    setQmlContextProperty("AgencyRequestController", m_agencyRequestUiController);
 }
 
 void CoreController::initAndroidController()
