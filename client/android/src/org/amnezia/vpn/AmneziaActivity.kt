@@ -80,7 +80,7 @@ private const val PREFS_NOTIFICATION_PERMISSION_ASKED = "NOTIFICATION_PERMISSION
 private const val OPEN_FILE_AFTER_RESUME_DELAY_MS = 400L
 private const val KEY_PENDING_OPEN_FILE_URI = "pending_open_file_uri"
 private const val MAX_ERROR_DETAILS_LENGTH = 300
-private const val FILE_PROVIDER_AUTHORITY = "org.amnezia.vpn.qtprovider"
+private const val FILE_PROVIDER_AUTHORITY = "com.romaserver.vpn.qtprovider"
 
 class AmneziaActivity : QtActivity() {
 
