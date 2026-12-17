@@ -31,6 +31,8 @@ struct OpenVpnServerConfig {
 struct OpenVpnClientConfig {
     QString nativeConfig;
     QString clientId;
+    QString userName;
+    QString password;
     bool blockOutsideDns = false;
     
     QJsonObject toJson() const;

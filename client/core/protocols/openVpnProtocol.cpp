@@ -118,6 +118,9 @@ void OpenVpnProtocol::readOpenVpnConfiguration(const QJsonObject &configuration)
         m_configData = configuration;
         QJsonObject jConfig = configuration.value(ProtocolUtils::key_proto_config_data(Proto::OpenVpn)).toObject();
 
+        m_userName = jConfig.value(configKey::userName).toString();
+        m_password = jConfig.value(configKey::password).toString();
+
         m_configFile.open();
         m_configFile.write(jConfig.value(configKey::config).toString().toUtf8());
         m_configFile.close();
@@ -262,6 +265,9 @@ ErrorCode OpenVpnProtocol::start()
             "--config", configPath(), "--management", m_managementHost, QString::number(mgmtPort),
             "--management-client" /*, "--log", vpnLogFileNamePath */
     });
+    if (!m_userName.isEmpty()) {
+        arguments << "--management-query-passwords";
+    }
     m_openVpnProcess->setArguments(arguments);
 
     qDebug() << arguments.join(" ");
@@ -295,6 +301,17 @@ void OpenVpnProtocol::sendInitialData()
     m_managementServer.writeCommand("log on");
 }
 
+void OpenVpnProtocol::sendCredentials()
+{
+    const auto quoted = [](QString value) -> QString {
+        value.replace(QLatin1Char('\\'), QLatin1String("\\\\"));
+        value.replace(QLatin1Char('"'), QLatin1String("\\\""));
+        return QLatin1Char('"') + value + QLatin1Char('"');
+    };
+    m_managementServer.writeCommand(QStringLiteral("username \"Auth\" %1").arg(quoted(m_userName)));
+    m_managementServer.writeCommand(QStringLiteral("password \"Auth\" %1").arg(quoted(m_password)));
+}
+
 void OpenVpnProtocol::onReadyReadDataFromManagementServer()
 {
     for (;;) {
@@ -310,6 +327,12 @@ void OpenVpnProtocol::onReadyReadDataFromManagementServer()
 
         if (line.contains(">INFO:OpenVPN Management Interface")) {
             sendInitialData();
+        } else if (line.startsWith(">PASSWORD:Need 'Auth'")) {
+            sendCredentials();
+            continue;
+        } else if (line.startsWith(">PASSWORD:Verification Failed")) {
+            emit protocolError(ErrorCode::OpenVpnUnknownError);
+            return;
         } else if (line.startsWith(">STATE")) {
             if (line.contains("CONNECTED,SUCCESS")) {
                 sendByteCount();

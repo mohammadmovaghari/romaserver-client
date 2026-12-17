@@ -44,6 +44,7 @@ open class Wireguard : Protocol() {
                         when {
                             startsWith("rx_bytes=") -> setRxBytes(substring(9).toLong()).also { ++optsCount }
                             startsWith("tx_bytes=") -> setTxBytes(substring(9).toLong()).also { ++optsCount }
+                            startsWith("last_handshake_time_sec=") -> setLastHandshakeSec(substring(24).toLong())
                             else -> {}
                         }
                     }

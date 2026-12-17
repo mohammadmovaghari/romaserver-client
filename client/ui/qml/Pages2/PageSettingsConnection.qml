@@ -45,39 +45,12 @@ PageType {
                 spacing: 0
 
                 ListItemType {
-                    id: amneziaDnsRow
-
-                    Layout.fillWidth: true
-
-                    text: qsTr("Use AmneziaDNS")
-                    subtitle: qsTr("If AmneziaDNS is installed on the server")
-
-                    onClicked: {
-                        amneziaDnsSwitch.toggle()
-                        amneziaDnsSwitch.toggled()
-                    }
-
-                    SwitchType {
-                        id: amneziaDnsSwitch
-
-                        focusPolicy: Qt.NoFocus
-
-                        checked: SettingsController.isAmneziaDnsEnabled()
-                        onToggled: function() {
-                            if (checked !== SettingsController.isAmneziaDnsEnabled()) {
-                                SettingsController.toggleAmneziaDns(checked)
-                            }
-                        }
-                    }
-                }
-
-                ListItemType {
                     id: dnsServersButton
 
                     Layout.fillWidth: true
 
                     text: qsTr("DNS servers")
-                    subtitle: qsTr("When AmneziaDNS is not used or installed")
+                    subtitle: qsTr("Use your own DNS servers")
                     trailingIconSource: "qrc:/images/controls/chevron-right.svg"
 
                     onClicked: {

@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import net.openvpn.ovpn3.ClientAPI_Config
+import net.openvpn.ovpn3.ClientAPI_ProvideCreds
 import org.amnezia.vpn.protocol.BadConfigException
 import org.amnezia.vpn.protocol.Protocol
 import org.amnezia.vpn.protocol.ProtocolState.DISCONNECTED
@@ -16,6 +17,8 @@ import org.amnezia.vpn.util.net.InetNetwork
 import org.amnezia.vpn.util.net.getLocalNetworks
 import org.amnezia.vpn.util.net.parseInetAddress
 import org.json.JSONObject
+
+private val AUTH_USER_PASS_REGEX = Regex("^\\s*auth-user-pass\\s*$", RegexOption.MULTILINE)
 
 open class OpenVpn : Protocol() {
 
@@ -64,6 +67,7 @@ open class OpenVpn : Protocol() {
                 if (evalConfig.error) {
                     throw BadConfigException("OpenVPN config parse error: ${evalConfig.message}")
                 }
+                provideCredentials(client, config.getJSONObject("openvpn_config_data"))
 
                 // exclude remote server ip from vpn routes
                 val remoteServer = config.getString("hostName")
@@ -104,6 +108,24 @@ open class OpenVpn : Protocol() {
         val openVpnConfig = ClientAPI_Config()
         openVpnConfig.content = config.getJSONObject("openvpn_config_data").getString("config")
         return openVpnConfig
+    }
+
+    private fun provideCredentials(client: OpenVpnClient, openVpnConfigData: JSONObject) {
+        val userName = openVpnConfigData.optString("userName")
+        if (userName.isEmpty()) {
+            if (AUTH_USER_PASS_REGEX.containsMatchIn(openVpnConfigData.getString("config"))) {
+                throw BadConfigException("OpenVPN profile requires a username and password, but none were received")
+            }
+            return
+        }
+
+        val credentials = ClientAPI_ProvideCreds()
+        credentials.username = userName
+        credentials.password = openVpnConfigData.optString("password")
+        val status = client.provide_creds(credentials)
+        if (status.error) {
+            throw BadConfigException("OpenVPN credentials error: ${status.message}")
+        }
     }
 
     protected open fun configPluggableTransport(configBuilder: OpenVpnConfig.Builder, config: JSONObject) {}

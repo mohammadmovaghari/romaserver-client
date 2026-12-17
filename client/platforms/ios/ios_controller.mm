@@ -526,6 +526,10 @@ bool IosController::setupOpenVPN()
 
     QJsonObject openVPNConfig {};
     openVPNConfig.insert(configKey::config, ovpnConfig);
+    if (ovpn.contains(configKey::userName)) {
+        openVPNConfig.insert(configKey::userName, ovpn[configKey::userName]);
+        openVPNConfig.insert(configKey::password, ovpn[configKey::password]);
+    }
 
     if (ovpn.contains(configKey::mtu)) {
         openVPNConfig.insert(configKey::mtu, ovpn[configKey::mtu]);
@@ -743,21 +747,13 @@ bool IosController::startOpenVPN(const QString &config)
 
     NETunnelProviderProtocol *appliedProtocol = (NETunnelProviderProtocol *)m_currentTunnel.protocolConfiguration;
     NSData *ovpnPayload = appliedProtocol.providerConfiguration[@"ovpn"];
-    NSString *payloadPreview = @"";
-    if (ovpnPayload != nil) {
-        NSString *decodedPayload = [[NSString alloc] initWithData:ovpnPayload encoding:NSUTF8StringEncoding];
-        if (decodedPayload != nil) {
-            payloadPreview = [decodedPayload substringToIndex:MIN((NSUInteger)512, decodedPayload.length)];
-        }
-    }
 
     qDebug().noquote() << "IosController::startOpenVPN protocolConfiguration"
                        << "bundleId=" << QString::fromNSString(appliedProtocol.providerBundleIdentifier ?: @"")
                        << "serverAddress=" << QString::fromNSString(appliedProtocol.serverAddress ?: @"")
-                       << "providerKeys=" << QString::fromNSString([[appliedProtocol.providerConfiguration.allKeys description] copy])
+                       << "providerKeys="
+                       << QString::fromNSString([[appliedProtocol.providerConfiguration.allKeys description] copy])
                        << "ovpnBytes=" << (ovpnPayload != nil ? ovpnPayload.length : 0);
-    qDebug().noquote() << "IosController::startOpenVPN protocolConfiguration payloadPreview="
-                       << QString::fromNSString(payloadPreview);
 
     startTunnel();
 }

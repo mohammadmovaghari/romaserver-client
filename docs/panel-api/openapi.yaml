@@ -1,0 +1,600 @@
+openapi: 3.1.0
+info:
+  title: VPN Client Panel API
+  version: 1.0.0
+  description: |
+    API that the VPN client app calls on the panel.
+
+    - All requests and responses are JSON over HTTPS.
+    - Every authenticated request carries `Authorization: Bearer <access_token>`.
+    - The app sends `Accept-Language` (`fa`, `en`, ...). Error `message` values are shown
+      to the user as they are, so return them in that language.
+    - Every error uses the `Error` schema.
+    - The device is identified by the access token: the panel stores `device_id` inside
+      the token (or next to it) at login time.
+
+servers:
+  - url: https://api.example.com/v1
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: App
+  - name: Auth
+  - name: Account
+  - name: Servers
+  - name: Devices
+  - name: Sessions
+
+paths:
+  /app/config:
+    get:
+      tags: [App]
+      summary: App bootstrap settings, called on every app start
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AppConfig' }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in with username and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password, device]
+              properties:
+                username: { type: string, example: ali }
+                password: { type: string, format: password }
+                device: { $ref: '#/components/schemas/DeviceInfo' }
+                replace_device_id:
+                  type: string
+                  description: Set after a `409 device_limit_reached` to log that device out and take its place.
+      responses:
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
+        '403': { $ref: '#/components/responses/AccountBlocked' }
+        '409': { $ref: '#/components/responses/DeviceLimitReached' }
+        '429': { $ref: '#/components/responses/TooManyAttempts' }
+
+  /auth/qr:
+    post:
+      tags: [Auth]
+      summary: Log in with a one-time code scanned from a QR code
+      description: |
+        The panel shows the user a QR code containing `romavpn://login?code=<CODE>`
+        (the `romavpn` scheme is a placeholder until the app name is final).
+        The app scans it, or the user types the code on desktop, and sends the code here.
+
+        Code rules:
+        - single use: invalid right after a successful login;
+        - expires 10 minutes after it is created;
+        - at least 10 random characters from `A-Z0-9`; the app strips `-` and spaces and
+          upper-cases the code before sending it.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, device]
+              properties:
+                code: { type: string, example: 7F3A9K2DQX81 }
+                device: { $ref: '#/components/schemas/DeviceInfo' }
+                replace_device_id:
+                  type: string
+                  description: Set after a `409 device_limit_reached` to log that device out and take its place.
+      responses:
+        '200':
+          description: Logged in. Same body as `/auth/login`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '400':
+          description: '`invalid_code`'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '410':
+          description: '`code_expired` or `code_already_used`'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403': { $ref: '#/components/responses/AccountBlocked' }
+        '409': { $ref: '#/components/responses/DeviceLimitReached' }
+        '429': { $ref: '#/components/responses/TooManyAttempts' }
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Exchange a refresh token for a new token pair
+      description: |
+        The old refresh token stops working once a new pair is issued (rotation).
+        On `401` the app logs the user out and opens the login screen.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token: { type: string }
+      responses:
+        '200':
+          description: New tokens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenResponse' }
+        '401':
+          description: '`invalid_refresh_token`'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Log this device out
+      description: |
+        Revokes this device's tokens, closes its sessions and revokes its VPN configs
+        (WireGuard/AmneziaWG peers, Xray users, OpenVPN certificate or username).
+      responses:
+        '204': { description: Logged out }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /account:
+    get:
+      tags: [Account]
+      summary: Subscription status and limits
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Account' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /servers:
+    get:
+      tags: [Servers]
+      summary: All servers and services available to this user on this device
+      description: |
+        The main endpoint. Every config in the response is issued for this device only:
+        its own WireGuard key pair, its own Xray user, its own OpenVPN certificate or username.
+        The same device gets the same configs on every call until they are revoked.
+
+        Supports `ETag`: the app sends `If-None-Match`; answer `304` when nothing changed.
+        A server missing from the response is removed from the app.
+      parameters:
+        - in: header
+          name: If-None-Match
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revision, servers]
+                properties:
+                  revision: { type: string, example: a8f3c2 }
+                  servers:
+                    type: array
+                    items: { $ref: '#/components/schemas/Server' }
+        '304': { description: Not modified }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountBlocked' }
+
+  /devices:
+    get:
+      tags: [Devices]
+      summary: Devices logged in to this account
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [devices]
+                properties:
+                  devices:
+                    type: array
+                    items: { $ref: '#/components/schemas/Device' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /devices/{deviceId}:
+    delete:
+      tags: [Devices]
+      summary: Log another device out
+      description: Same effect as `/auth/logout` called from that device.
+      parameters:
+        - in: path
+          name: deviceId
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: Removed }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: '`device_not_found`'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /sessions/start:
+    post:
+      tags: [Sessions]
+      summary: Ask permission to connect
+      description: |
+        Called before every connection.
+
+        Panel logic:
+        1. Delete this user's sessions whose `last_heartbeat_at` is older than 180 seconds.
+        2. Delete the session of this same device, if any (a reconnect replaces it).
+        3. If the remaining sessions count is `>= max_concurrent`, answer `409`.
+        4. Otherwise create a session with `last_heartbeat_at = now` and answer `200`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [server_id, service_id]
+              properties:
+                server_id: { type: string, example: de-fra-1 }
+                service_id: { type: string, example: de-fra-1-awg }
+      responses:
+        '200':
+          description: Connection allowed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [session_id, heartbeat_interval_sec]
+                properties:
+                  session_id: { type: string, example: s_8f2a91 }
+                  heartbeat_interval_sec: { type: integer, example: 60 }
+                  active_sessions: { type: integer, example: 1 }
+                  max_concurrent: { type: integer, example: 2 }
+        '409':
+          description: '`concurrent_limit_reached`. The app does not connect and shows the list.'
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Error'
+                  - type: object
+                    properties:
+                      active_sessions:
+                        type: array
+                        items: { $ref: '#/components/schemas/ActiveSession' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountBlocked' }
+
+  /sessions/{sessionId}/heartbeat:
+    post:
+      tags: [Sessions]
+      summary: Keep the session alive while connected
+      description: |
+        Sent every `heartbeat_interval_sec` while the VPN is connected.
+        Updates `last_heartbeat_at`. On `404` the app calls `/sessions/start` again;
+        if that returns `409`, the app disconnects.
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '204': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/AccountBlocked' }
+        '404':
+          description: '`session_not_found` (expired or removed)'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /sessions/{sessionId}/stop:
+    post:
+      tags: [Sessions]
+      summary: The user disconnected
+      description: Best effort. If it never arrives, the session expires after 180 seconds without a heartbeat.
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '204': { description: Stopped }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    SessionId:
+      in: path
+      name: sessionId
+      required: true
+      schema: { type: string }
+
+  responses:
+    Unauthorized:
+      description: '`unauthorized`: token missing, expired or revoked. The app refreshes once, then logs out.'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    InvalidCredentials:
+      description: '`invalid_credentials`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    AccountBlocked:
+      description: '`subscription_expired`, `account_disabled` or `traffic_exhausted`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TooManyAttempts:
+      description: '`too_many_attempts`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    DeviceLimitReached:
+      description: |
+        `device_limit_reached`. The body lists the logged-in devices; the user picks one
+        and the app repeats the same login request with `replace_device_id` set to it.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Error'
+              - type: object
+                properties:
+                  devices:
+                    type: array
+                    items: { $ref: '#/components/schemas/Device' }
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_credentials
+                - invalid_code
+                - code_expired
+                - code_already_used
+                - invalid_refresh_token
+                - unauthorized
+                - account_disabled
+                - subscription_expired
+                - traffic_exhausted
+                - device_limit_reached
+                - device_not_found
+                - concurrent_limit_reached
+                - session_not_found
+                - too_many_attempts
+                - maintenance
+                - internal_error
+            message: { type: string, example: نام کاربری یا رمز اشتباه است }
+
+    DeviceInfo:
+      type: object
+      required: [id, name, platform, os_version, app_version]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Generated once by the app and kept for the lifetime of the installation.
+        name: { type: string, example: Samsung S23 }
+        platform: { type: string, enum: [android, ios, windows, macos, linux] }
+        os_version: { type: string, example: '14' }
+        app_version: { type: string, example: 1.0.0 }
+
+    TokenResponse:
+      type: object
+      required: [access_token, refresh_token, expires_in, user]
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        expires_in:
+          type: integer
+          description: Access token lifetime in seconds.
+          example: 3600
+        user:
+          type: object
+          required: [id, username]
+          properties:
+            id: { type: string, example: '123' }
+            username: { type: string, example: ali }
+
+    AppConfig:
+      type: object
+      required: [min_app_version, latest_app_version, api_endpoints, maintenance, sessions]
+      properties:
+        min_app_version:
+          type: string
+          description: Older apps must update before they can be used.
+          example: 1.0.0
+        latest_app_version: { type: string, example: 1.2.0 }
+        update:
+          type: object
+          description: Download link per platform; a missing platform has no direct download.
+          properties:
+            android_url: { type: string, format: uri }
+            windows_url: { type: string, format: uri }
+            linux_url: { type: string, format: uri }
+            ios_url: { type: string, format: uri }
+            release_notes: { type: string }
+        api_endpoints:
+          type: array
+          description: Base URLs tried in order when the current one does not answer.
+          items: { type: string, format: uri }
+          example: [https://api1.example.com/v1, https://api2.example.net/v1]
+        maintenance:
+          type: object
+          required: [enabled]
+          properties:
+            enabled: { type: boolean }
+            message: { type: string }
+        sessions:
+          type: object
+          required: [allow_connect_when_api_unreachable]
+          properties:
+            allow_connect_when_api_unreachable:
+              type: boolean
+              description: |
+                What the app does when `/sessions/start` cannot reach any endpoint.
+                `true`: connect anyway. `false`: refuse to connect.
+        support:
+          type: object
+          properties:
+            telegram: { type: string, format: uri }
+            email: { type: string, format: email }
+            website: { type: string, format: uri }
+        terms_url: { type: string, format: uri }
+        privacy_url: { type: string, format: uri }
+
+    Account:
+      type: object
+      required: [username, status, limits, usage]
+      properties:
+        username: { type: string, example: ali }
+        plan_name: { type: string, example: یک‌ماهه }
+        status:
+          type: string
+          enum: [active, expired, disabled, traffic_exhausted]
+        expires_at:
+          type: [string, 'null']
+          format: date-time
+          description: '`null` means no time limit.'
+        traffic:
+          type: object
+          required: [used_bytes, limit_bytes]
+          properties:
+            used_bytes: { type: integer, example: 16106127360 }
+            limit_bytes:
+              type: [integer, 'null']
+              description: '`null` means unlimited.'
+              example: 53687091200
+        limits:
+          type: object
+          required: [max_devices, max_concurrent]
+          properties:
+            max_devices: { type: integer, example: 3 }
+            max_concurrent: { type: integer, example: 2 }
+        usage:
+          type: object
+          required: [logged_in_devices, online_devices]
+          properties:
+            logged_in_devices: { type: integer, example: 3 }
+            online_devices: { type: integer, example: 1 }
+
+    Server:
+      type: object
+      required: [id, name, country_code, host, services]
+      properties:
+        id: { type: string, example: de-fra-1 }
+        name: { type: string, example: آلمان - فرانکفورت }
+        country_code:
+          type: string
+          description: ISO 3166-1 alpha-2. The app takes the flag and country name from it.
+          example: DE
+        city: { type: string, example: Frankfurt }
+        host: { type: string, example: de1.example.com }
+        sort_order: { type: integer, example: 1 }
+        is_recommended: { type: boolean }
+        load:
+          type: integer
+          minimum: 0
+          maximum: 100
+        services:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/Service' }
+
+    Service:
+      type: object
+      required: [id, protocol, title, format, config]
+      properties:
+        id: { type: string, example: de-fra-1-awg }
+        protocol:
+          type: string
+          enum: [wireguard, amneziawg, openvpn, vless, vmess, trojan, shadowsocks]
+        title: { type: string, example: AmneziaWG }
+        format:
+          type: string
+          enum: [wg-quick, ovpn, uri, xray-json]
+          description: |
+            - `wg-quick`: `[Interface]`/`[Peer]` text, for `wireguard` and `amneziawg`.
+            - `ovpn`: a full `.ovpn` file with everything inline (`<ca>`, `<tls-crypt>`, ...).
+              Either certificate auth (`<cert>`, `<key>`) or username/password: an
+              `auth-user-pass` line plus an inline `<auth-user-pass>` block holding the
+              username on the first line and the password on the second.
+            - `uri`: `vless://`, `vmess://`, `trojan://` or `ss://` link. Transports: `tcp`,
+              `ws`, `grpc`, `http`, `kcp`, `quic`; security `tls` or `reality`.
+            - `xray-json`: a full Xray client config with `inbounds` and `outbounds`. Use it
+              for `xhttp` and anything the links above cannot express.
+        config: { type: string }
+        auth:
+          type: object
+          description: Only for `format=ovpn` with an `auth-user-pass` line in `config`.
+          properties:
+            username: { type: string }
+            password: { type: string }
+        is_default:
+          type: boolean
+          description: The service the app selects first on this server. At most one per server.
+
+    Device:
+      type: object
+      required: [id, name, platform, is_current, is_online, last_seen_at]
+      properties:
+        id: { type: string }
+        name: { type: string, example: Samsung S23 }
+        platform: { type: string, enum: [android, ios, windows, macos, linux] }
+        app_version: { type: string }
+        is_current:
+          type: boolean
+          description: The device that made this request.
+        is_online:
+          type: boolean
+          description: Has a session with a heartbeat in the last 180 seconds.
+        connected_server_id: { type: [string, 'null'] }
+        logged_in_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time }
+
+    ActiveSession:
+      type: object
+      required: [device_id, device_name, platform, connected_since]
+      properties:
+        device_id: { type: string }
+        device_name: { type: string, example: Windows-PC }
+        platform: { type: string, enum: [android, ios, windows, macos, linux] }
+        server_name: { type: string, example: هلند - آمستردام }
+        connected_since: { type: string, format: date-time }

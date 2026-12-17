@@ -46,6 +46,7 @@ signals:
     void importFinished();
     void importErrorOccurred(ErrorCode errorCode, bool goToPageHome);
     void qrDecodingFinished();
+    void loginCodeScanned(const QString &payload);
     void restoreAppConfig(const QByteArray &data);
     void importConfigChanged();
 

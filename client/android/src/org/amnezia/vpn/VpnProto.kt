@@ -1,5 +1,6 @@
 package org.amnezia.vpn
 
+import android.content.Context
 import org.amnezia.vpn.protocol.Protocol
 import org.amnezia.vpn.protocol.awg.Awg
 import org.amnezia.vpn.protocol.openvpn.OpenVpn
@@ -8,12 +9,12 @@ import org.amnezia.vpn.protocol.xray.Xray
 
 enum class VpnProto(
     val label: String,
-    val processName: String,
+    val processSuffix: String,
     val serviceClass: Class<out AmneziaVpnService>
 ) {
     WIREGUARD(
         "WireGuard",
-        "com.romaserver.vpn:amneziaAwgService",
+        ":amneziaAwgService",
         AwgService::class.java
     ) {
         override fun createProtocol(): Protocol = Wireguard()
@@ -21,7 +22,7 @@ enum class VpnProto(
 
     AWG(
         "AmneziaWG",
-        "com.romaserver.vpn:amneziaAwgService",
+        ":amneziaAwgService",
         AwgService::class.java
     ) {
         override fun createProtocol(): Protocol = Awg()
@@ -29,7 +30,7 @@ enum class VpnProto(
 
     OPENVPN(
         "OpenVPN",
-        "com.romaserver.vpn:amneziaOpenVpnService",
+        ":amneziaOpenVpnService",
         OpenVpnService::class.java
     ) {
         override fun createProtocol(): Protocol = OpenVpn()
@@ -37,7 +38,7 @@ enum class VpnProto(
 
     XRAY(
         "XRay",
-        "com.romaserver.vpn:amneziaXrayService",
+        ":amneziaXrayService",
         XrayService::class.java
     ) {
         override fun createProtocol(): Protocol = Xray.instance
@@ -45,11 +46,13 @@ enum class VpnProto(
 
     SSXRAY(
         "SSXRay",
-        "com.romaserver.vpn:amneziaXrayService",
+        ":amneziaXrayService",
         XrayService::class.java
     ) {
         override fun createProtocol(): Protocol = Xray.instance
     };
+
+    fun processName(context: Context): String = context.packageName + processSuffix
 
     private var _protocol: Protocol? = null
     val protocol: Protocol

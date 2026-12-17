@@ -1,5 +1,7 @@
 #include "connectionUiController.h"
 
+#include <QJsonArray>
+
 #if defined(Q_OS_ANDROID) || defined(Q_OS_IOS) || defined(MACOS_NE)
     #include <QGuiApplication>
 #else
@@ -7,22 +9,43 @@
 #endif
 
 #include "amneziaApplication.h"
+#include "core/controllers/panel/panelServersController.h"
+#include "core/controllers/panel/panelSessionController.h"
 #include "core/controllers/serversController.h"
 #include "core/models/containerConfig.h"
 #include "core/utils/containerEnum.h"
 
-ConnectionUiController::ConnectionUiController(ConnectionController* connectionController,
-                                                ServersController* serversController,
-                                                QObject *parent)
+#ifdef Q_OS_ANDROID
+    #include "platforms/android/android_controller.h"
+#endif
+
+ConnectionUiController::ConnectionUiController(ConnectionController *connectionController,
+                                               ServersController *serversController,
+                                               PanelSessionController *panelSessionController, QObject *parent)
     : QObject(parent),
       m_connectionController(connectionController),
-      m_serversController(serversController)
+      m_serversController(serversController),
+      m_panelSessionController(panelSessionController)
 {
-    connect(m_connectionController, &ConnectionController::connectionStateChanged, this, &ConnectionUiController::onConnectionStateChanged);
+    connect(m_panelSessionController, &PanelSessionController::sessionLost, this, [this](const PanelReply &reply) {
+        closeConnection();
+        notifyPanelRefusal(reply);
+    });
 
-    connect(this, &ConnectionUiController::connectButtonClicked, this, &ConnectionUiController::toggleConnection, Qt::QueuedConnection);
+    connect(m_connectionController, &ConnectionController::connectionStateChanged, this,
+            &ConnectionUiController::onConnectionStateChanged);
+
+    connect(this, &ConnectionUiController::connectButtonClicked, this, &ConnectionUiController::toggleConnection,
+            Qt::QueuedConnection);
 
     m_state = Vpn::ConnectionState::Disconnected;
+
+#ifdef Q_OS_ANDROID
+    connect(AndroidController::instance(), &AndroidController::serviceErrorDetails, this, [this](const QString &details) {
+        m_connectionErrorDetails = details;
+        emit connectionErrorDetailsChanged();
+    });
+#endif
 }
 
 void ConnectionUiController::openConnection()
@@ -33,6 +56,24 @@ void ConnectionUiController::openConnection()
         return;
     }
 
+    if (!PanelServersController::isPanelServer(serverId)) {
+        openServerConnection(serverId);
+        return;
+    }
+
+    m_connectionController->setConnectionState(Vpn::ConnectionState::Preparing);
+    m_panelSessionController->start(serverId, [this, serverId](bool allowed, const PanelReply &reply) {
+        if (!allowed) {
+            m_connectionController->setConnectionState(Vpn::ConnectionState::Disconnected);
+            notifyPanelRefusal(reply);
+            return;
+        }
+        openServerConnection(serverId);
+    });
+}
+
+void ConnectionUiController::openServerConnection(const QString &serverId)
+{
     ErrorCode errorCode = m_connectionController->openConnection(serverId);
 
     if (errorCode != ErrorCode::NoError) {
@@ -43,6 +84,7 @@ void ConnectionUiController::openConnection()
 
 void ConnectionUiController::closeConnection()
 {
+    m_panelSessionController->stop();
     m_connectionController->closeConnection();
 }
 
@@ -67,6 +109,10 @@ void ConnectionUiController::onConnectionStateChanged(Vpn::ConnectionState state
         break;
     }
     case Vpn::ConnectionState::Connecting: {
+        if (!m_connectionErrorDetails.isEmpty()) {
+            m_connectionErrorDetails.clear();
+            emit connectionErrorDetailsChanged();
+        }
         m_isConnectionInProgress = true;
         break;
     }
@@ -91,6 +137,7 @@ void ConnectionUiController::onConnectionStateChanged(Vpn::ConnectionState state
         break;
     }
     case Vpn::ConnectionState::Error: {
+        m_panelSessionController->stop();
         m_isConnectionInProgress = false;
         m_connectionStateText = tr("Connect");
         emit connectionErrorOccurred(getLastConnectionError());
@@ -148,6 +195,14 @@ void ConnectionUiController::toggleConnection()
     }
 }
 
+void ConnectionUiController::notifyPanelRefusal(const PanelReply &reply)
+{
+    const QString message = reply.networkError || reply.errorMessage.isEmpty()
+            ? tr("The server did not allow this connection. Please try again later.")
+            : reply.errorMessage;
+    emit panelConnectionRefused(message, reply.body.value(QLatin1String("active_sessions")).toArray().toVariantList());
+}
+
 void ConnectionUiController::notifyConnectionBlocked(ErrorCode errorCode)
 {
     if (errorCode == ErrorCode::LegacyApiV1NotSupportedError) {
@@ -161,6 +216,11 @@ void ConnectionUiController::notifyConnectionBlocked(ErrorCode errorCode)
     }
 
     emit connectionErrorOccurred(errorCode);
+}
+
+QString ConnectionUiController::connectionErrorDetails() const
+{
+    return m_connectionErrorDetails;
 }
 
 bool ConnectionUiController::isConnectionInProgress() const

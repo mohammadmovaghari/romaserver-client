@@ -23,6 +23,8 @@
 #include "ui/controllers/languageUiController.h"
 #include "ui/controllers/selfhosted/installUiController.h"
 #include "ui/controllers/importUiController.h"
+#include "ui/controllers/panelUiController.h"
+#include "core/controllers/panel/panelAccountController.h"
 #include "ui/controllers/api/subscriptionUiController.h"
 #include "ui/controllers/updateUiController.h"
 #include "ui/models/serversModel.h"
@@ -488,6 +490,15 @@ void CoreSignalHandlers::initAndroidSettingsHandler()
 #endif
 }
 
+bool CoreSignalHandlers::handleLoginLink(const QString &data)
+{
+    if (!PanelAccountController::isLoginQrPayload(data)) {
+        return false;
+    }
+    m_coreController->m_panelUiController->receiveLoginLink(data.trimmed());
+    return true;
+}
+
 void CoreSignalHandlers::initAndroidConnectionHandler()
 {
 #ifdef Q_OS_ANDROID
@@ -496,6 +507,9 @@ void CoreSignalHandlers::initAndroidConnectionHandler()
         m_coreController->m_connectionController->restoreConnection();
     });
     connect(AndroidController::instance(), &AndroidController::importConfigFromOutside, this, [this](QString data) {
+        if (handleLoginLink(data)) {
+            return;
+        }
         emit m_coreController->m_pageController->goToPageHome();
         m_coreController->m_importController->extractConfigFromData(data);
         data.clear();
@@ -508,6 +522,9 @@ void CoreSignalHandlers::initIosImportHandler()
 {
 #ifdef Q_OS_IOS
     connect(IosController::Instance(), &IosController::importConfigFromOutside, this, [this](QString data) {
+        if (handleLoginLink(data)) {
+            return;
+        }
         emit m_coreController->m_pageController->goToPageHome();
         m_coreController->m_importController->extractConfigFromData(data);
         emit m_coreController->m_pageController->goToPageViewConfig();

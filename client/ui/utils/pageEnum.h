@@ -27,6 +27,7 @@ namespace PageLoader
         PageSettingsNewsNotifications,
         PageSettingsNewsDetail,
         PageSettingsBackup,
+        PageSettingsAgencyRequest,
         PageSettingsAbout,
         PageSettingsLogging,
         PageSettingsLogViewer,
@@ -93,6 +94,16 @@ namespace PageLoader
         PageSettingsLanguage,
 
         PageUpdate,
+
+        PageLogin,
+        PageConnect,
+        PageServers,
+        PageSubscription,
+        PageMore,
+        PageDevices,
+        PageDeviceLimit,
+        PageSupport,
+        PageRenewal,
     };
     Q_ENUM_NS(PageEnum)
 

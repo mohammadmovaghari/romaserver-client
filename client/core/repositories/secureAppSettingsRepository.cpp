@@ -37,7 +37,7 @@ void SecureAppSettingsRepository::setValue(const QString &key, const QVariant &v
 
 QLocale SecureAppSettingsRepository::getAppLanguage() const
 {
-    QString localeStr = value("Conf/appLanguage", QLocale::system().name()).toString();
+    QString localeStr = value("Conf/appLanguage", QStringLiteral("fa_IR")).toString();
     return QLocale(localeStr);
 }
 
@@ -331,6 +331,16 @@ void SecureAppSettingsRepository::writeGatewayProxyUrls(const QString &cacheKey,
     }
 
     setValue(QStringLiteral("Conf/proxyUrls/") + cacheKey, proxyUrlsEncrypted);
+}
+
+QByteArray SecureAppSettingsRepository::panelData(const QString &key) const
+{
+    return value(QStringLiteral("Panel/") + key).toByteArray();
+}
+
+void SecureAppSettingsRepository::setPanelData(const QString &key, const QByteArray &data)
+{
+    setValue(QStringLiteral("Panel/") + key, data);
 }
 
 bool SecureAppSettingsRepository::isKillSwitchEnabled() const

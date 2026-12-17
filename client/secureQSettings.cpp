@@ -23,8 +23,13 @@ namespace {
     constexpr const char *keyChainName = CLIENT_KEYCHAIN_NAME_STR;
 }
 
-SecureQSettings::SecureQSettings(const QString &organization, const QString &application, QObject *parent, bool enableEncryption)
-    : QObject { parent }, m_settings(organization, application, parent), encryptedKeys({ "Servers/serversList", "Conf/favoriteLocations", "Conf/proxyUrls/agw_state" }), m_encryptionEnabled(enableEncryption)
+SecureQSettings::SecureQSettings(const QString &organization, const QString &application, QObject *parent,
+                                 bool enableEncryption)
+    : QObject { parent },
+      m_settings(organization, application, parent),
+      encryptedKeys({ "Servers/serversList", "Conf/favoriteLocations", "Conf/proxyUrls/agw_state", "Panel/session",
+                      "Panel/servers" }),
+      m_encryptionEnabled(enableEncryption)
 {
     bool encrypted = m_settings.value("Conf/encrypted").toBool();
 

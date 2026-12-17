@@ -153,6 +153,7 @@ ItemDelegate {
 
                 source: root.trailingIconSource
                 sourceSize: Qt.size(24, 24)
+                mirror: root.mirrored
                 color: root.destructive ? AmneziaStyle.color.statusDestructive : AmneziaStyle.color.iconDefault
             }
         }

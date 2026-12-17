@@ -45,7 +45,6 @@ AndroidController::AndroidController() : QObject()
         this, &AndroidController::serviceError, this,
         [this]() {
             qDebug() << "Android event: service error";
-            // todo: add error message
             emit connectionStateChanged(Vpn::ConnectionState::Error);
         },
         Qt::QueuedConnection);
@@ -92,10 +91,12 @@ bool AndroidController::initialize()
         {"onStatus", "(I)V", reinterpret_cast<void *>(onStatus)},
         {"onServiceDisconnected", "()V", reinterpret_cast<void *>(onServiceDisconnected)},
         {"onServiceError", "()V", reinterpret_cast<void *>(onServiceError)},
+        {"onServiceErrorDetails", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onServiceErrorDetails)},
         {"onVpnPermissionRejected", "()V", reinterpret_cast<void *>(onVpnPermissionRejected)},
         {"onNotificationStateChanged", "()V", reinterpret_cast<void *>(onNotificationStateChanged)},
         {"onVpnStateChanged", "(I)V", reinterpret_cast<void *>(onVpnStateChanged)},
         {"onStatisticsUpdate", "(JJ)V", reinterpret_cast<void *>(onStatisticsUpdate)},
+        {"onHandshakeUpdate", "(J)V", reinterpret_cast<void *>(onHandshakeUpdate)},
         {"onFileOpened", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onFileOpened)},
         {"onFileSaved", "(ZZ)V", reinterpret_cast<void *>(onFileSaved)},
         {"onConfigImported", "(Ljava/lang/String;)V", reinterpret_cast<void *>(onConfigImported)},
@@ -590,6 +591,16 @@ void AndroidController::onServiceError(JNIEnv *env, jobject thiz)
 }
 
 // static
+void AndroidController::onServiceErrorDetails(JNIEnv *env, jobject thiz, jstring message)
+{
+    Q_UNUSED(thiz);
+
+    const QString details = AndroidUtils::convertJString(env, message);
+    qWarning().noquote() << "Android service error:" << details;
+    emit AndroidController::instance()->serviceErrorDetails(details);
+}
+
+// static
 void AndroidController::onVpnPermissionRejected(JNIEnv *env, jobject thiz)
 {
     Q_UNUSED(env);
@@ -625,6 +636,15 @@ void AndroidController::onStatisticsUpdate(JNIEnv *env, jobject thiz, jlong rxBy
     Q_UNUSED(thiz);
 
     emit AndroidController::instance()->statisticsUpdated((quint64) rxBytes, (quint64) txBytes);
+}
+
+// static
+void AndroidController::onHandshakeUpdate(JNIEnv *env, jobject thiz, jlong epochSec)
+{
+    Q_UNUSED(env);
+    Q_UNUSED(thiz);
+
+    emit AndroidController::instance()->handshakeUpdated((qint64) epochSec);
 }
 
 // static

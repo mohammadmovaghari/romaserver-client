@@ -79,6 +79,7 @@ private const val CHECK_NOTIFICATION_PERMISSION_ACTION_CODE = 4
 private const val PREFS_NOTIFICATION_PERMISSION_ASKED = "NOTIFICATION_PERMISSION_ASKED"
 private const val OPEN_FILE_AFTER_RESUME_DELAY_MS = 400L
 private const val KEY_PENDING_OPEN_FILE_URI = "pending_open_file_uri"
+private const val MAX_ERROR_DETAILS_LENGTH = 300
 private const val FILE_PROVIDER_AUTHORITY = "com.romaserver.vpn.qtprovider"
 
 class AmneziaActivity : QtActivity() {
@@ -125,16 +126,17 @@ class AmneziaActivity : QtActivity() {
                     }
 
                     ServiceEvent.STATISTICS_UPDATE -> {
-                        msg.data?.getStatistics()?.let { (rxBytes, txBytes) ->
-                            QtAndroidController.onStatisticsUpdate(rxBytes, txBytes)
+                        msg.data?.getStatistics()?.let { statistics ->
+                            QtAndroidController.onStatisticsUpdate(statistics.rxBytes, statistics.txBytes)
+                            QtAndroidController.onHandshakeUpdate(statistics.lastHandshakeSec)
                         }
                     }
 
                     ServiceEvent.ERROR -> {
                         msg.data?.getString(MSG_ERROR)?.let { error ->
                             Log.e(TAG, "From VpnService: $error")
+                            QtAndroidController.onServiceErrorDetails(error.take(MAX_ERROR_DETAILS_LENGTH))
                         }
-                        // todo: add error reporting to Qt
                         QtAndroidController.onServiceError()
                     }
                 }
@@ -272,7 +274,7 @@ class AmneziaActivity : QtActivity() {
         mainScope.launch {
             qtInitialized.await()
             vpnProto?.let { proto ->
-                if (AmneziaVpnService.isRunning(applicationContext, proto.processName)) {
+                if (AmneziaVpnService.isRunning(applicationContext, proto.processName(applicationContext))) {
                     doBindService()
                 }
             }
